@@ -3,7 +3,6 @@ import {
   AccordionItem,
   AccordionHeader,
   AccordionPanel,
-  Badge,
   MessageBar,
   MessageBarBody,
   Text,
@@ -12,6 +11,7 @@ import {
   Tooltip,
   Button,
 } from "@fluentui/react-components"
+import { Badge } from "./Badge"
 import {
   CheckmarkCircleRegular,
   InfoRegular,
@@ -72,9 +72,9 @@ const useStyles = makeStyles({
     flexShrink: 0,
     width: "32px",
     height: "32px",
-    borderRadius: "50%",
-    background: "var(--tmhl-gold)",
-    color: tokens.colorNeutralBackground1,
+    borderRadius: 0,
+    background: "transparent",
+    color: "var(--tmhl-gold)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -182,7 +182,7 @@ function StepCard({ step }: { step: WorkflowStep }) {
           <div className={styles.pill}>
             {step.deadlines.map((d, i) => (
               <Badge key={i} appearance="tint" color={d.verified ? "warning" : "important"} size="small">
-                ⏱ {d.label}{d.notes ? ` — ${d.notes}` : d.daysFromTrigger !== undefined ? ` — ${d.daysFromTrigger} day(s)` : ""}
+                ⏱ {d.label}{(d as { value?: string }).value ? ` — ${(d as { value?: string }).value}` : d.notes ? ` — ${d.notes}` : d.daysFromTrigger !== undefined ? ` — ${d.daysFromTrigger} day(s)` : ""}
                 {!d.verified && " (unverified — confirm)"}
               </Badge>
             ))}
@@ -246,6 +246,10 @@ export function ProcedureWorkflow({ procedure, showBookmark = true }: Props) {
   const styles = useStyles()
   const { isBookmarked, toggleBookmark } = useBookmarks()
   const bookmarked = isBookmarked(procedure.id)
+  const steps: WorkflowStep[] =
+    procedure.workflowSteps ?? (procedure as unknown as { steps?: WorkflowStep[] }).steps ?? []
+  const formIds: string[] =
+    procedure.formIds ?? (procedure as unknown as { relatedForms?: string[] }).relatedForms ?? []
 
   return (
     <div className={styles.root}>
@@ -254,7 +258,9 @@ export function ProcedureWorkflow({ procedure, showBookmark = true }: Props) {
         <div className={styles.headerMain}>
           <Text as="h2" size={600} weight="semibold">{procedure.title}</Text>
           <div className={styles.metaRow}>
-            <Badge appearance="tint" color="brand">#{procedure.catalogNumber}</Badge>
+            {procedure.catalogNumber !== undefined && (
+              <Badge appearance="tint" color="brand">#{procedure.catalogNumber}</Badge>
+            )}
             <Badge appearance="tint">{procedure.domain}</Badge>
             {procedure.stage && <Badge appearance="outline">{procedure.stage}</Badge>}
             <ReviewStatusBadge status={procedure.reviewStatus} />
@@ -312,11 +318,11 @@ export function ProcedureWorkflow({ procedure, showBookmark = true }: Props) {
       {/* Workflow steps */}
       <div>
         <Text as="h3" size={400} weight="semibold" style={{ marginBottom: tokens.spacingVerticalM }}>
-          Workflow — {procedure.workflowSteps.length} step{procedure.workflowSteps.length !== 1 ? "s" : ""}
+          Workflow — {steps.length} step{steps.length !== 1 ? "s" : ""}
         </Text>
         <div>
-          {procedure.workflowSteps.map((step) => (
-            <StepCard key={step.id} step={step} />
+          {steps.map((step) => (
+            <StepCard key={step.id ?? step.stepNumber} step={step} />
           ))}
         </div>
       </div>
@@ -370,11 +376,11 @@ export function ProcedureWorkflow({ procedure, showBookmark = true }: Props) {
       )}
 
       {/* Related forms */}
-      {procedure.formIds.length > 0 && (
+      {formIds.length > 0 && (
         <div className={styles.section}>
           <Text className={styles.sectionTitle}>Related forms / templates</Text>
           <div className={styles.pill}>
-            {procedure.formIds.map((f, i) => (
+            {formIds.map((f, i) => (
               <Badge key={i} appearance="tint" color="informative" size="medium">{f}</Badge>
             ))}
           </div>
@@ -382,7 +388,7 @@ export function ProcedureWorkflow({ procedure, showBookmark = true }: Props) {
       )}
 
       {/* Warning for unverified deadlines */}
-      {procedure.workflowSteps.some(s => s.deadlines.some(d => !d.verified)) && (
+      {steps.some(s => s.deadlines.some(d => !d.verified)) && (
         <MessageBar intent="info">
           <MessageBarBody>
             <WarningRegular style={{ marginRight: "4px" }} />

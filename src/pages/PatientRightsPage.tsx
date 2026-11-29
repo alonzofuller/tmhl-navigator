@@ -1,10 +1,22 @@
-import { Text, makeStyles, tokens, Badge, Accordion, AccordionItem, AccordionHeader, AccordionPanel, MessageBar, MessageBarBody, Divider } from "@fluentui/react-components"
+import {
+  Text,
+  makeStyles,
+  tokens,
+  Accordion,
+  AccordionItem,
+  AccordionHeader,
+  AccordionPanel,
+  MessageBar,
+  MessageBarBody,
+  Divider,
+} from "@fluentui/react-components"
+import { Badge } from "../components/shared/Badge"
 import { StatuteCard } from "../components/shared/StatuteCard"
 import { STATUTES } from "../data/statutes"
 
 const useStyles = makeStyles({
-  root: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalL, maxWidth: "900px" },
-  rightsGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: tokens.spacingHorizontalM },
+  root: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalL, maxWidth: "100%" },
+  rightsGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: tokens.spacingHorizontalM },
   rightCard: {
     background: tokens.colorNeutralBackground2,
     borderRadius: tokens.borderRadiusMedium,
@@ -150,3 +162,4 @@ export function PatientRightsPage() {
     </div>
   )
 }
+

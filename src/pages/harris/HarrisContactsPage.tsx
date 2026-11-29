@@ -4,7 +4,6 @@ import {
   Title1,
   Body1,
   Body1Strong,
-  Badge,
   Card,
   CardHeader,
   MessageBar,
@@ -13,6 +12,7 @@ import {
   Dropdown,
   Option,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   PhoneRegular,
   LocationRegular,
@@ -25,7 +25,7 @@ import { HARRIS_CONTACTS, type HarrisContact } from "../../data/harris"
 
 const useStyles = makeStyles({
   page: {
-    maxWidth: "960px",
+    maxWidth: "100%",
     margin: "0 auto",
     padding: tokens.spacingVerticalXL,
     display: "flex",
@@ -47,7 +47,7 @@ const useStyles = makeStyles({
   filterInput: { minWidth: "240px", flexGrow: 1 },
   grid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
     gap: tokens.spacingVerticalM,
   },
   contactCard: { borderLeft: `4px solid var(--tmhl-gold)` },
@@ -171,7 +171,7 @@ export default function HarrisContactsPage() {
     <div className={styles.page}>
       <div>
         <div className={styles.badgeRow}>
-          <Badge appearance="filled" color="informative">Harris County</Badge>
+          <Badge appearance="filled" color="brand">Harris County</Badge>
           <Badge appearance="outline">Directory</Badge>
           <Badge appearance="outline" color="danger">DRAFT — Verify All Contacts</Badge>
         </div>
@@ -225,3 +225,4 @@ export default function HarrisContactsPage() {
     </div>
   )
 }
+

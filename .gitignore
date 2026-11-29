@@ -35,3 +35,6 @@ Thumbs.db
 convex/_generated/
 
 # No patient data, PHI, or case files ever committed
+
+installers/
+src-tauri/target/

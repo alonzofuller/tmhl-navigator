@@ -1,10 +1,21 @@
-import { Text, makeStyles, tokens, Badge, Accordion, AccordionItem, AccordionHeader, AccordionPanel, MessageBar, MessageBarBody } from "@fluentui/react-components"
+import {
+  Text,
+  makeStyles,
+  tokens,
+  Accordion,
+  AccordionItem,
+  AccordionHeader,
+  AccordionPanel,
+  MessageBar,
+  MessageBarBody,
+} from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import { Link } from "react-router-dom"
 
 const useStyles = makeStyles({
-  root: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalL, maxWidth: "900px" },
+  root: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalL, maxWidth: "100%" },
   breadcrumb: { display: "flex", gap: tokens.spacingHorizontalS, alignItems: "center", fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground3 },
-  rightsGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: tokens.spacingHorizontalM },
+  rightsGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: tokens.spacingHorizontalM },
   rightCard: { background: tokens.colorNeutralBackground2, borderRadius: tokens.borderRadiusMedium, padding: tokens.spacingHorizontalM, borderLeft: "3px solid var(--tmhl-gold)", display: "flex", flexDirection: "column", gap: tokens.spacingVerticalS },
 })
 
@@ -97,3 +108,4 @@ export function AttorneyRightsPage() {
     </div>
   )
 }
+

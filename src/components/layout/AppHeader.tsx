@@ -10,7 +10,46 @@ import {
   Search24Regular,
   Settings24Regular,
 } from "@fluentui/react-icons"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import { useAuthActions } from "@convex-dev/auth/react"
+import { Menu, MenuDivider, MenuItem, MenuList, MenuPopover, MenuTrigger } from "@fluentui/react-components"
+import { PersonCircle24Regular, SignOut24Regular } from "@fluentui/react-icons"
+import { useQuery } from "convex/react"
+import { api } from "../../../convex/_generated/api"
+
+function AccountMenu({ className }: { className: string }) {
+  const navigate = useNavigate()
+  const { signOut } = useAuthActions()
+  const me = useQuery(api.profiles.me)
+  const name = me?.profile?.displayName ?? me?.name ?? "Account"
+  return (
+    <Menu>
+      <MenuTrigger disableButtonEnhancement>
+        <Button appearance="subtle" className={className} icon={<PersonCircle24Regular />} aria-label="Account menu">
+          <span className="tmhl-account-name">{name}</span>
+        </Button>
+      </MenuTrigger>
+      <MenuPopover>
+        <MenuList>
+          <MenuItem disabled>{me?.email ?? ""}</MenuItem>
+          <MenuDivider />
+          <MenuItem onClick={() => navigate("/profile")}>Profile</MenuItem>
+          <MenuItem onClick={() => navigate("/settings")}>Settings</MenuItem>
+          <MenuDivider />
+          <MenuItem
+            icon={<SignOut24Regular />}
+            onClick={async () => {
+              navigate("/", { replace: true })
+              await signOut()
+            }}
+          >
+            Sign out
+          </MenuItem>
+        </MenuList>
+      </MenuPopover>
+    </Menu>
+  )
+}
 import CompassStar from "../../assets/compass-star.svg?react"
 import { tmhlTokens } from "../../theme/tokens"
 
@@ -30,7 +69,7 @@ const useStyles = makeStyles({
     height: "52px",
     backgroundColor: tmhlTokens.colorMidnightNavy,
     flexShrink: 0,
-    borderBottom: `1px solid rgba(185,197,211,0.12)`,
+    borderBottom: `1px solid ${tmhlTokens.colorHeaderBorder}`,
     position: "relative",
     zIndex: 100,
   },
@@ -105,6 +144,12 @@ const useStyles = makeStyles({
     gap: "2px",
     flexShrink: 0,
   },
+  accountBtn: {
+    color: tmhlTokens.colorWhite,
+    marginLeft: tokens.spacingHorizontalS,
+    ":hover": { color: tmhlTokens.colorWhite, backgroundColor: "rgba(185,197,211,0.1)" },
+    "@media (max-width: 600px)": { "& .tmhl-account-name": { display: "none" } },
+  },
   actionBtn: {
     color: tmhlTokens.colorSlatesilver,
     ":hover": { color: tmhlTokens.colorWhite, backgroundColor: "rgba(185,197,211,0.1)" },
@@ -170,6 +215,7 @@ export function AppHeader({ sidebarCollapsed, onToggleSidebar, onOpenSettings }:
             aria-label="Open settings"
           />
         </Tooltip>
+        <AccountMenu className={styles.accountBtn} />
       </div>
     </header>
   )

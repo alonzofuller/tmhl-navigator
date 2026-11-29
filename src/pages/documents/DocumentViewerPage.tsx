@@ -3,7 +3,6 @@ import {
   AccordionHeader,
   AccordionItem,
   AccordionPanel,
-  Badge,
   Body1,
   Button,
   Input,
@@ -16,6 +15,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   ArrowLeft24Regular,
   Copy24Regular,
@@ -148,7 +148,7 @@ export default function DocumentViewerPage() {
   const isReference = doc.type === "reference"
 
   return (
-    <div style={{ padding: "24px", maxWidth: 1000, margin: "0 auto" }}>
+    <div>
       {/* Breadcrumb */}
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
@@ -186,11 +186,11 @@ export default function DocumentViewerPage() {
         </div>
       )}
 
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 20, maxWidth: 760 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 20 }}>
         {doc.description}
       </Body1>
 
-      <MessageBar intent="warning" style={{ marginBottom: 24, maxWidth: 760 }}>
+      <MessageBar intent="warning" style={{ marginBottom: 24 }}>
         <MessageBarBody>
           <strong>DRAFT.</strong> This content requires review by a qualified Texas attorney before filing, sending, or professional reliance.
           TMHL Navigator is a legal reference tool — not legal advice and not a practice management system.
@@ -377,8 +377,8 @@ export default function DocumentViewerPage() {
                   style={{
                     padding: "6px 12px",
                     background: tokens.colorNeutralBackground2,
-                    border: `1px solid ${tokens.colorNeutralStroke2}`,
-                    borderRadius: 20,
+                    border: "none",
+                    borderRadius: 0,
                     textDecoration: "none",
                     fontSize: 13,
                     color: tokens.colorBrandForeground1,
@@ -394,3 +394,4 @@ export default function DocumentViewerPage() {
     </div>
   )
 }
+

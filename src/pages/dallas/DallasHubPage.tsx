@@ -6,12 +6,12 @@ import {
   Title3,
   Body1,
   Body1Strong,
-  Badge,
   Card,
   CardHeader,
   MessageBar,
   MessageBarBody,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   BuildingRegular,
   ScalesRegular,
@@ -28,7 +28,7 @@ import { Link } from "react-router-dom"
 
 const useStyles = makeStyles({
   page: {
-    maxWidth: "1000px",
+    maxWidth: "100%",
     margin: "0 auto",
     padding: tokens.spacingVerticalXL,
     display: "flex",
@@ -51,7 +51,7 @@ const useStyles = makeStyles({
   },
   grid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
     gap: tokens.spacingVerticalM,
   },
   moduleCard: {
@@ -78,7 +78,7 @@ const useStyles = makeStyles({
   },
   systemGrid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
     gap: tokens.spacingVerticalM,
   },
   systemCard: {
@@ -190,7 +190,7 @@ export default function DallasHubPage() {
     <div className={styles.page}>
       <div className={styles.header}>
         <div className={styles.badgeRow}>
-          <Badge appearance="filled" color="warning">Dallas County</Badge>
+          <Badge appearance="filled" color="brand">Dallas County</Badge>
           <Badge appearance="outline">Jurisdiction Center</Badge>
           <Badge appearance="outline" color="danger">DRAFT — Attorney Review Required</Badge>
         </div>
@@ -256,3 +256,4 @@ export default function DallasHubPage() {
     </div>
   )
 }
+

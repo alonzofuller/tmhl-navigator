@@ -5,7 +5,6 @@ import {
   Title2,
   Body1,
   Body1Strong,
-  Badge,
   Card,
   CardHeader,
   MessageBar,
@@ -17,6 +16,7 @@ import {
   TabList,
   Tab,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   ArrowRoutingRegular,
   PersonRegular,
@@ -29,7 +29,7 @@ import { Link } from "react-router-dom"
 
 const useStyles = makeStyles({
   page: {
-    maxWidth: "960px",
+    maxWidth: "100%",
     margin: "0 auto",
     padding: tokens.spacingVerticalXL,
     display: "flex",
@@ -50,7 +50,7 @@ const useStyles = makeStyles({
   },
   grid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
     gap: tokens.spacingVerticalM,
   },
   programCard: {
@@ -75,9 +75,9 @@ const useStyles = makeStyles({
   stepNumber: {
     minWidth: "32px",
     height: "32px",
-    borderRadius: "50%",
-    background: "var(--tmhl-gold)",
-    color: tokens.colorNeutralForegroundInverted,
+    borderRadius: 0,
+    background: "transparent",
+    color: "var(--tmhl-gold)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -166,7 +166,7 @@ export default function DallasDiversionPage() {
     <div className={styles.page}>
       <div>
         <div className={styles.badgeRow}>
-          <Badge appearance="filled" color="warning">Dallas County</Badge>
+          <Badge appearance="filled" color="brand">Dallas County</Badge>
           <Badge appearance="outline">Criminal</Badge>
           <Badge appearance="outline">Diversion & Bonds</Badge>
           <Badge appearance="outline" color="danger">DRAFT</Badge>
@@ -402,3 +402,4 @@ My contact information is [phone / email]."`}</div>
     </div>
   )
 }
+

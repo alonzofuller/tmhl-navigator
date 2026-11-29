@@ -16,6 +16,8 @@
     "convex:deploy": "npx convex deploy"
   },
   "dependencies": {
+    "@auth/core": "^0.41.3",
+    "@convex-dev/auth": "^0.0.98",
     "@fluentui/react-components": "^9.75.3",
     "@fluentui/react-icons": "^2.0.347",
     "@fluentui/tokens": "^1.0.0-alpha.25",
@@ -27,6 +29,7 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
@@ -35,6 +38,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/coverage-v8": "^5.1.2",
+    "gh-pages": "^6.3.0",
     "jsdom": "^31.0.1",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",

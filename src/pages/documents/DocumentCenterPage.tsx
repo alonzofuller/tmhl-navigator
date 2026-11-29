@@ -1,5 +1,4 @@
 import {
-  Badge,
   Body1,
   Card,
   CardHeader,
@@ -12,6 +11,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   DocumentBulletList24Regular,
   DocumentText24Regular,
@@ -63,7 +63,7 @@ export default function DocumentCenterPage() {
   const referenceCount = DOCUMENT_CATALOG.filter((d) => d.type === "reference").length
 
   return (
-    <div style={{ padding: "24px", maxWidth: 1100, margin: "0 auto" }}>
+    <div>
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
         {" › "}
@@ -79,13 +79,13 @@ export default function DocumentCenterPage() {
       </div>
 
       <Title1 style={{ display: "block", marginBottom: 8 }}>Document Center</Title1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16, maxWidth: 820 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16 }}>
         Templates, official form links, and reference checklists for Texas mental health law practice.
         Templates are fillable in-browser and can be printed or copied. All templates are DRAFT and
         require review by a qualified Texas attorney before professional use.
       </Body1>
 
-      <MessageBar intent="warning" style={{ marginBottom: 24, maxWidth: 820 }}>
+      <MessageBar intent="warning" style={{ marginBottom: 24 }}>
         <MessageBarBody>
           <strong>DRAFT content.</strong> All templates require qualified Texas attorney review before filing or sending.
           Official form links point to Texas government sources but should be verified as current before reliance.
@@ -94,7 +94,7 @@ export default function DocumentCenterPage() {
       </MessageBar>
 
       {/* Stats grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 10, marginBottom: 28, maxWidth: 820 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 10, marginBottom: 28 }}>
         {[
           { label: "Fillable Templates", count: templateCount, bg: tokens.colorBrandBackground2, fg: tokens.colorBrandForeground1 },
           { label: "Official Form Links", count: officialCount, bg: tokens.colorNeutralBackground3, fg: tokens.colorNeutralForeground1 },
@@ -165,7 +165,7 @@ export default function DocumentCenterPage() {
       </div>
 
       {/* Document grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 12, marginBottom: 40 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 12, marginBottom: 40 }}>
         {filtered.map((doc) => {
           const cfg = typeConfig[doc.type]
           const inner = (
@@ -232,7 +232,7 @@ export default function DocumentCenterPage() {
 
       {/* Category overview */}
       <Subtitle1 style={{ display: "block", marginBottom: 12 }}>Browse by Practice Area</Subtitle1>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 10 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 10 }}>
         {DOCUMENT_CATEGORIES.map((cat) => (
           <div
             key={cat}
@@ -260,3 +260,4 @@ export default function DocumentCenterPage() {
     </div>
   )
 }
+

@@ -3,7 +3,6 @@ import {
   AccordionHeader,
   AccordionItem,
   AccordionPanel,
-  Badge,
   Body1,
   MessageBar,
   MessageBarBody,
@@ -13,6 +12,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import type { TabValue } from "@fluentui/react-components"
 import { useState } from "react"
 import { Link } from "react-router-dom"
@@ -42,7 +42,7 @@ export default function DiversionPage() {
   const program = programByTab[selectedTab as string]
 
   return (
-    <div style={{ padding: "24px", maxWidth: 1000, margin: "0 auto" }}>
+    <div>
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
         {" › "}
@@ -58,7 +58,7 @@ export default function DiversionPage() {
       </div>
 
       <Title1 style={{ display: "block", marginBottom: 8 }}>Mental Health Diversion & PTI</Title1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16, maxWidth: 760 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16 }}>
         Texas criminal mental health diversion encompasses a spectrum of alternatives to conviction, from
         pre-arrest CIT diversion through post-charge specialty courts and formal pretrial intervention.
         Availability is highly county-specific. Dallas County has SET and the Misdemeanor MH Court;
@@ -66,7 +66,7 @@ export default function DiversionPage() {
         DA discretion. No statewide right to PTI exists.
       </Body1>
 
-      <MessageBar intent="warning" style={{ marginBottom: 24, maxWidth: 760 }}>
+      <MessageBar intent="warning" style={{ marginBottom: 24 }}>
         <MessageBarBody>
           <strong>DRAFT — Verification Required.</strong> Diversion eligibility and program availability change
           frequently. Contact each county's DA's office, public defender, or mental health court coordinator
@@ -93,7 +93,7 @@ export default function DiversionPage() {
           border: `1px solid ${tokens.colorNeutralStroke2}`,
           borderRadius: 8,
           marginBottom: 32,
-          maxWidth: 760,
+          
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
             <div style={{ fontWeight: 700, fontSize: 16 }}>{program.name}</div>
@@ -141,7 +141,7 @@ export default function DiversionPage() {
 
       {/* PTI Step-by-step */}
       <Subtitle1 style={{ display: "block", marginBottom: 14 }}>PTI / Deferred Prosecution — Process</Subtitle1>
-      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 32, maxWidth: 760 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 32 }}>
         {ptiSteps.map((s) => (
           <div
             key={s.step}
@@ -157,9 +157,9 @@ export default function DiversionPage() {
             <div style={{
               minWidth: 30,
               height: 30,
-              borderRadius: "50%",
-              background: tokens.colorBrandBackground,
-              color: tokens.colorNeutralForegroundOnBrand,
+              borderRadius: 0,
+              background: "transparent",
+              color: "var(--tmhl-gold)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -263,3 +263,4 @@ export default function DiversionPage() {
     </div>
   )
 }
+

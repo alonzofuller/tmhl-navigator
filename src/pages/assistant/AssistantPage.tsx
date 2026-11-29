@@ -7,7 +7,6 @@
  */
 
 import {
-  Badge,
   Body1,
   Button,
   Input,
@@ -17,6 +16,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   Dismiss24Regular,
   Search24Regular,
@@ -171,7 +171,7 @@ export default function AssistantPage() {
   const hasQuery = submitted.length >= 3
 
   return (
-    <div style={{ padding: "24px", maxWidth: 980, margin: "0 auto" }}>
+    <div>
       {/* Header */}
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
@@ -186,14 +186,14 @@ export default function AssistantPage() {
       </div>
 
       <Title1 style={{ display: "block", marginBottom: 6 }}>AI Reference Assistant</Title1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16, maxWidth: 760 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16 }}>
         Search Texas mental health law statutes, procedures, standards, and county resources.
         Results are grounded in TMHL Navigator's verified content with direct citations.
         Search is entirely local — no queries are sent to any server.
       </Body1>
 
       {/* Critical disclaimer */}
-      <MessageBar intent="warning" style={{ marginBottom: 20, maxWidth: 760 }}>
+      <MessageBar intent="warning" style={{ marginBottom: 20 }}>
         <MessageBarBody>
           <strong>Not legal advice.</strong> This tool provides reference information for legal professionals.
           Results must be verified against current law before professional reliance.
@@ -246,8 +246,8 @@ export default function AssistantPage() {
                 style={{
                   padding: "7px 14px",
                   background: tokens.colorNeutralBackground2,
-                  border: `1px solid ${tokens.colorNeutralStroke2}`,
-                  borderRadius: 20,
+                  border: "none",
+                  borderRadius: 0,
                   cursor: "pointer",
                   fontSize: 13,
                   color: tokens.colorNeutralForeground1,
@@ -276,8 +276,8 @@ export default function AssistantPage() {
                     style={{
                       padding: "4px 10px",
                       background: "transparent",
-                      border: `1px solid ${tokens.colorNeutralStroke2}`,
-                      borderRadius: 12,
+                      border: "none",
+                      borderRadius: 0,
                       cursor: "pointer",
                       fontSize: 12,
                       color: tokens.colorNeutralForeground2,
@@ -295,7 +295,7 @@ export default function AssistantPage() {
             padding: "16px 20px",
             background: tokens.colorNeutralBackground2,
             borderRadius: 8,
-            maxWidth: 760,
+            
             border: `1px solid ${tokens.colorNeutralStroke2}`,
           }}>
             <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 10 }}>How to use this tool</div>
@@ -337,7 +337,7 @@ export default function AssistantPage() {
               background: tokens.colorNeutralBackground2,
               border: `1px solid ${tokens.colorNeutralStroke2}`,
               borderRadius: 8,
-              maxWidth: 680,
+              
               marginBottom: 24,
             }}>
               <div style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 12 }}>
@@ -400,7 +400,7 @@ export default function AssistantPage() {
               borderRadius: 6,
               fontSize: 12,
               color: tokens.colorNeutralForeground3,
-              maxWidth: 680,
+              
             }}>
               <strong>Citation note:</strong> Results cite the statutory basis from TMHL Navigator's content index.
               Verify all citations against current Texas statutes and case law before professional reliance.
@@ -417,7 +417,7 @@ export default function AssistantPage() {
         background: tokens.colorNeutralBackground2,
         border: `1px solid ${tokens.colorNeutralStroke2}`,
         borderRadius: 8,
-        maxWidth: 760,
+        
         fontSize: 12,
         color: tokens.colorNeutralForeground3,
       }}>
@@ -432,3 +432,4 @@ export default function AssistantPage() {
     </div>
   )
 }
+

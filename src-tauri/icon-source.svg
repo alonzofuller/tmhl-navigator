@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="1024" height="1024"><rect width="120" height="120" rx="24" fill="#1B2A41"/><g transform="translate(6 6) scale(0.9)">
+<circle class="tmh-ring" cx="60" cy="60" r="52" fill="none" stroke="#D4AF6A" stroke-width="2.5"></circle>
+<circle class="tmh-dash" cx="60" cy="60" r="44" fill="none" stroke="#B9C5D3" stroke-width="1.6" stroke-dasharray="1.5 5.4" opacity="0.8"></circle>
+<g class="tmh-needle"><path d="M60 0 L66 14 L60 10.5 L54 14 Z" fill="#D4AF6A"></path></g>
+<g class="tmh-star"><path class="tmh-half-l" d="M60 30 L60 71.5 L42.37 84.27 L49.06 63.55 L31.47 50.73 L53.24 50.7 Z" fill="#B9C5D3"></path><path class="tmh-half-r" d="M60 30 L66.76 50.7 L88.53 50.73 L70.94 63.55 L77.63 84.27 L60 71.5 Z" fill="#D4AF6A"></path></g>
+</g></svg>

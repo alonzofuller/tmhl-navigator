@@ -6,12 +6,12 @@ import {
   Title2,
   Body1,
   Body1Strong,
-  Badge,
   MessageBar,
   MessageBarBody,
   TabList,
   Tab,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   CheckmarkCircleRegular,
 } from "@fluentui/react-icons"
@@ -20,7 +20,7 @@ import { Link } from "react-router-dom"
 
 const useStyles = makeStyles({
   page: {
-    maxWidth: "960px",
+    maxWidth: "100%",
     margin: "0 auto",
     padding: tokens.spacingVerticalXL,
     display: "flex",
@@ -84,9 +84,9 @@ const useStyles = makeStyles({
   stepNumber: {
     minWidth: "32px",
     height: "32px",
-    borderRadius: "50%",
-    background: "var(--tmhl-gold)",
-    color: tokens.colorNeutralForegroundInverted,
+    borderRadius: 0,
+    background: "transparent",
+    color: "var(--tmhl-gold)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -157,7 +157,7 @@ export default function HarrisHearingsPage() {
     <div className={styles.page}>
       <div>
         <div className={styles.badgeRow}>
-          <Badge appearance="filled" color="informative">Harris County</Badge>
+          <Badge appearance="filled" color="brand">Harris County</Badge>
           <Badge appearance="outline">Hearings & Docket</Badge>
           <Badge appearance="outline" color="danger">DRAFT</Badge>
         </div>
@@ -331,3 +331,4 @@ export default function HarrisHearingsPage() {
     </div>
   )
 }
+

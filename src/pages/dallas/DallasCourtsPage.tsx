@@ -5,7 +5,6 @@ import {
   Title2,
   Body1,
   Body1Strong,
-  Badge,
   Card,
   CardHeader,
   MessageBar,
@@ -21,6 +20,7 @@ import {
   TableBody,
   TableCell,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   ScalesRegular,
   PersonRegular,
@@ -32,7 +32,7 @@ import { Link } from "react-router-dom"
 
 const useStyles = makeStyles({
   page: {
-    maxWidth: "960px",
+    maxWidth: "100%",
     margin: "0 auto",
     padding: tokens.spacingVerticalXL,
     display: "flex",
@@ -47,7 +47,7 @@ const useStyles = makeStyles({
   },
   courtGrid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
     gap: tokens.spacingVerticalM,
   },
   courtCard: {
@@ -141,7 +141,7 @@ export default function DallasCourtsPage() {
     <div className={styles.page}>
       <div>
         <div className={styles.badgeRow}>
-          <Badge appearance="filled" color="warning">Dallas County</Badge>
+          <Badge appearance="filled" color="brand">Dallas County</Badge>
           <Badge appearance="outline">Courts</Badge>
           <Badge appearance="outline" color="danger">DRAFT</Badge>
         </div>
@@ -287,3 +287,4 @@ export default function DallasCourtsPage() {
     </div>
   )
 }
+

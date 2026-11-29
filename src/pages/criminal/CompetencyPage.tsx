@@ -3,7 +3,6 @@ import {
   AccordionHeader,
   AccordionItem,
   AccordionPanel,
-  Badge,
   Body1,
   MessageBar,
   MessageBarBody,
@@ -11,6 +10,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   Info24Regular,
 } from "@fluentui/react-icons"
@@ -59,7 +59,7 @@ const defenseChecklist = [
 
 export default function CompetencyPage() {
   return (
-    <div style={{ padding: "24px", maxWidth: 1000, margin: "0 auto" }}>
+    <div>
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
         {" › "}
@@ -75,7 +75,7 @@ export default function CompetencyPage() {
       </div>
 
       <Title1 style={{ display: "block", marginBottom: 8 }}>Competency to Stand Trial</Title1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16, maxWidth: 760 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16 }}>
         Article 46B of the Texas Code of Criminal Procedure governs competency to stand trial.
         A defendant is incompetent if they do not have <strong>sufficient present ability to consult with counsel
         with a reasonable degree of rational understanding</strong> or do not have a <strong>rational and factual
@@ -83,7 +83,7 @@ export default function CompetencyPage() {
         concerns mental state at the time of the offense.
       </Body1>
 
-      <MessageBar intent="warning" style={{ marginBottom: 24, maxWidth: 760 }}>
+      <MessageBar intent="warning" style={{ marginBottom: 24 }}>
         <MessageBarBody>
           <strong>DRAFT — Verification Required.</strong> Competency timelines and procedures vary by county.
           Confirm current Art. 46B requirements and local court rules before professional reliance.
@@ -97,7 +97,7 @@ export default function CompetencyPage() {
         borderRadius: 8,
         padding: "16px 20px",
         marginBottom: 24,
-        maxWidth: 760,
+        
       }}>
         <div style={{ fontWeight: 700, marginBottom: 8, fontSize: 15 }}>Legal Standard — Art. 46B.003 CCP</div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
@@ -127,7 +127,7 @@ export default function CompetencyPage() {
 
       {/* 8-step process */}
       <Subtitle1 style={{ display: "block", marginBottom: 16 }}>Art. 46B Process — Step by Step</Subtitle1>
-      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 32, maxWidth: 760 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 32 }}>
         {COMPETENCY_STEPS.map((s) => (
           <div
             key={s.step}
@@ -143,9 +143,9 @@ export default function CompetencyPage() {
             <div style={{
               minWidth: 36,
               height: 36,
-              borderRadius: "50%",
-              background: tokens.colorBrandBackground,
-              color: tokens.colorNeutralForegroundOnBrand,
+              borderRadius: 0,
+              background: "transparent",
+              color: "var(--tmhl-gold)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -186,7 +186,7 @@ export default function CompetencyPage() {
 
       {/* Restoration options */}
       <Subtitle1 style={{ display: "block", marginBottom: 16 }}>Restoration Settings</Subtitle1>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 14, marginBottom: 32 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 14, marginBottom: 32 }}>
         {restorationOptions.map((r) => (
           <div
             key={r.type}
@@ -306,3 +306,4 @@ export default function CompetencyPage() {
     </div>
   )
 }
+

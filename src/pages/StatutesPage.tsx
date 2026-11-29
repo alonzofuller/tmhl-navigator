@@ -4,17 +4,17 @@ import {
   Input,
   makeStyles,
   tokens,
-  Badge,
   Dropdown,
   Option,
 } from "@fluentui/react-components"
+import { Badge } from "../components/shared/Badge"
 import { SearchRegular } from "@fluentui/react-icons"
 import { STATUTES } from "../data/statutes"
 import { StatuteCard } from "../components/shared/StatuteCard"
 import type { Statute } from "../types"
 
 const useStyles = makeStyles({
-  root: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalL, maxWidth: "900px" },
+  root: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalL, maxWidth: "100%" },
   toolbar: {
     display: "flex",
     gap: tokens.spacingHorizontalM,
@@ -115,3 +115,4 @@ export function StatutesPage() {
     </div>
   )
 }
+

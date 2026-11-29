@@ -1,6 +1,14 @@
 import { FluentProvider } from "@fluentui/react-components"
-import { BrowserRouter, Route, Routes } from "react-router-dom"
+import { useEffect } from "react"
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 import { AppShell } from "./components/layout/AppShell"
+import { AuthGate, RequireSignedIn } from "./components/auth/AuthGate"
+import LandingPage from "./pages/public/LandingPage"
+import AuthPage from "./pages/public/AuthPage"
+import ForgotPasswordPage from "./pages/public/ForgotPasswordPage"
+import SetupWizard from "./pages/account/SetupWizard"
+import ProfilePage from "./pages/account/ProfilePage"
+import SettingsPage from "./pages/account/SettingsPage"
 import { ThemeProvider, useThemeContext } from "./hooks/ThemeContext"
 import { tmhlDarkTheme, tmhlHighContrastTheme, tmhlLightTheme } from "./theme/fluentTheme"
 import { Dashboard } from "./pages/Dashboard"
@@ -70,6 +78,10 @@ function ThemedApp() {
   const resolved =
     themeMode === "system" ? (prefersDark ? "dark" : "light") : themeMode
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = resolved
+  }, [resolved])
+
   const theme =
     resolved === "dark"
       ? tmhlDarkTheme
@@ -81,7 +93,25 @@ function ThemedApp() {
     <FluentProvider theme={theme} style={{ height: "100%" }}>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<AppShell />}>
+          <Route path="signin" element={<AuthPage mode="signIn" />} />
+          <Route path="signup" element={<AuthPage mode="signUp" />} />
+          <Route path="forgot-password" element={<ForgotPasswordPage />} />
+          <Route
+            path="welcome"
+            element={
+              <RequireSignedIn>
+                <SetupWizard />
+              </RequireSignedIn>
+            }
+          />
+          <Route
+            path="/"
+            element={
+              <AuthGate landing={<LandingPage />}>
+                <AppShell />
+              </AuthGate>
+            }
+          >
             <Route index element={<Dashboard />} />
             <Route path="search" element={<SearchPage />} />
             <Route path="navigator" element={<NavigatorPage />} />
@@ -112,8 +142,8 @@ function ThemedApp() {
             <Route path="attorney/rights" element={<AttorneyRightsPage />} />
             <Route path="representation" element={<RepresentationPage />} />
             <Route path="records" element={<RecordsPage />} />
-            <Route path="programs" element={<NotFound />} />
-            <Route path="diversion" element={<NotFound />} />
+            <Route path="programs" element={<Navigate to="/statewide" replace />} />
+            <Route path="diversion" element={<Navigate to="/criminal/diversion" replace />} />
             <Route path="rights" element={<PatientRightsPage />} />
             {/* Criminal Mental Health */}
             <Route path="criminal" element={<CriminalMHHubPage />} />
@@ -146,11 +176,12 @@ function ThemedApp() {
             <Route path="criminal/medication" element={<CriminalMedicationPage />} />
             {/* Resources */}
             <Route path="statutes" element={<StatutesPage />} />
-            <Route path="directory" element={<NotFound />} />
+            <Route path="directory" element={<Navigate to="/statewide/counties" replace />} />
             <Route path="documents" element={<DocumentCenterPage />} />
             <Route path="documents/:docId" element={<DocumentViewerPage />} />
             <Route path="assistant" element={<AssistantPage />} />
-            <Route path="settings" element={<NotFound />} />
+            <Route path="settings" element={<SettingsPage />} />
+            <Route path="profile" element={<ProfilePage />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>TMHL Navigator</title>
+  <script>
+    // GitHub Pages SPA redirect — sends any direct URL hit back to index.html
+    // preserving the full path so React Router can handle it.
+    var l = window.location;
+    l.replace(
+      l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') + '/' +
+      '?p=' + encodeURIComponent(l.pathname + l.search) + l.hash
+    );
+  </script>
+</head>
+<body></body>
+</html>

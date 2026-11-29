@@ -1,9 +1,21 @@
 import { Link } from "react-router-dom"
-import { Text, Badge, MessageBar, MessageBarBody, makeStyles, tokens, Divider, Accordion, AccordionItem, AccordionHeader, AccordionPanel } from "@fluentui/react-components"
+import {
+  Text,
+  MessageBar,
+  MessageBarBody,
+  makeStyles,
+  tokens,
+  Divider,
+  Accordion,
+  AccordionItem,
+  AccordionHeader,
+  AccordionPanel,
+} from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import type { ReactNode } from "react"
 
 const useStyles = makeStyles({
-  root: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalL, maxWidth: "900px" },
+  root: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalL, maxWidth: "100%" },
   breadcrumb: { display: "flex", gap: tokens.spacingHorizontalS, alignItems: "center", fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground3 },
   stepList: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalM },
   step: {
@@ -18,9 +30,9 @@ const useStyles = makeStyles({
     flexShrink: 0,
     width: "28px",
     height: "28px",
-    borderRadius: "50%",
-    background: "var(--tmhl-gold)",
-    color: tokens.colorNeutralBackground1,
+    borderRadius: 0,
+    background: "transparent",
+    color: "var(--tmhl-gold)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -177,3 +189,4 @@ export function ScenarioLayout({ badge, title, subtitle, situation, steps, escal
     </div>
   )
 }
+

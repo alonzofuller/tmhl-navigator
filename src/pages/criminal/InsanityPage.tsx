@@ -3,7 +3,6 @@ import {
   AccordionHeader,
   AccordionItem,
   AccordionPanel,
-  Badge,
   Body1,
   MessageBar,
   MessageBarBody,
@@ -17,6 +16,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import { Link } from "react-router-dom"
 import { INSANITY_ELEMENTS, NGRI_DISPOSITIONS } from "../../data/criminalMH"
 
@@ -72,7 +72,7 @@ const procedureSteps = [
 
 export default function InsanityPage() {
   return (
-    <div style={{ padding: "24px", maxWidth: 1000, margin: "0 auto" }}>
+    <div>
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
         {" › "}
@@ -88,14 +88,14 @@ export default function InsanityPage() {
       </div>
 
       <Title1 style={{ display: "block", marginBottom: 8 }}>Insanity Defense & NGRI</Title1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16, maxWidth: 760 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16 }}>
         Article 46C of the Texas Code of Criminal Procedure and Penal Code § 8.01 govern the insanity defense.
         A Not Guilty by Reason of Insanity (NGRI) verdict is an acquittal on the merits — it does not result in
         a conviction — but it triggers a mandatory disposition hearing and typically results in civil commitment
         to a DSHS facility for a period up to the maximum sentence for the offense.
       </Body1>
 
-      <MessageBar intent="warning" style={{ marginBottom: 24, maxWidth: 760 }}>
+      <MessageBar intent="warning" style={{ marginBottom: 24 }}>
         <MessageBarBody>
           <strong>DRAFT — Verification Required.</strong> Insanity defense law involves complex case law beyond the
           statutory text. Consult current Texas criminal defense resources and qualified expert witnesses before
@@ -105,7 +105,7 @@ export default function InsanityPage() {
 
       {/* Legal elements */}
       <Subtitle1 style={{ display: "block", marginBottom: 14 }}>Elements of the Insanity Defense</Subtitle1>
-      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 32, maxWidth: 760 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 32 }}>
         {INSANITY_ELEMENTS.map((el) => (
           <div
             key={el.element}
@@ -132,7 +132,7 @@ export default function InsanityPage() {
         borderRadius: 8,
         padding: "14px 18px",
         marginBottom: 28,
-        maxWidth: 760,
+        
       }}>
         <div style={{ fontWeight: 700, color: tokens.colorPaletteRedForeground1, marginBottom: 6 }}>
           Statutory Exclusions — Penal Code § 8.01(b)
@@ -153,7 +153,7 @@ export default function InsanityPage() {
 
       {/* Procedure steps */}
       <Subtitle1 style={{ display: "block", marginBottom: 14 }}>Insanity Defense Procedure</Subtitle1>
-      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 32, maxWidth: 760 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 32 }}>
         {procedureSteps.map((s) => (
           <div
             key={s.step}
@@ -169,8 +169,8 @@ export default function InsanityPage() {
             <div style={{
               minWidth: 32,
               height: 32,
-              borderRadius: "50%",
-              background: tokens.colorPaletteRedBackground2,
+              borderRadius: 0,
+              background: "transparent",
               color: tokens.colorPaletteRedForeground1,
               display: "flex",
               alignItems: "center",
@@ -292,3 +292,4 @@ export default function InsanityPage() {
     </div>
   )
 }
+

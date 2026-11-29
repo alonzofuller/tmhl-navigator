@@ -1,5 +1,11 @@
 import { ScenarioLayout } from "../ScenarioLayout"
-import { MessageBar, MessageBarBody, Text, tokens, Badge } from "@fluentui/react-components"
+import {
+  MessageBar,
+  MessageBarBody,
+  Text,
+  tokens,
+} from "@fluentui/react-components"
+import { Badge } from "../../../components/shared/Badge"
 import type { Step } from "../ScenarioLayout"
 
 const STEPS: Step[] = [

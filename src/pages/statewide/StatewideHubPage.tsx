@@ -1,5 +1,4 @@
 import {
-  Badge,
   Body1,
   Card,
   CardHeader,
@@ -9,6 +8,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   Globe24Regular,
   Map24Regular,
@@ -60,7 +60,7 @@ const lmhaExamples = [
 
 export default function StatewideHubPage() {
   return (
-    <div style={{ padding: "24px", maxWidth: 1100, margin: "0 auto" }}>
+    <div>
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
         {" › "}
@@ -74,7 +74,7 @@ export default function StatewideHubPage() {
       </div>
 
       <Title1 style={{ display: "block", marginBottom: 8 }}>Statewide Texas Resource Center</Title1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16, maxWidth: 820 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16 }}>
         All 254 Texas counties are indexed. Dallas County and Harris County have full verified profiles.
         Tarrant County has a priority stub profile. All other counties show name and region only — no verified
         local contacts or procedures. Official fallback resources are provided for every county.
@@ -103,7 +103,7 @@ export default function StatewideHubPage() {
         ))}
       </div>
 
-      <MessageBar intent="warning" style={{ marginBottom: 24, maxWidth: 820 }}>
+      <MessageBar intent="warning" style={{ marginBottom: 24 }}>
         <MessageBarBody>
           <strong>Coverage Limitation.</strong> Only Dallas and Harris Counties have source-backed verified profiles.
           All other county information is either a priority stub (Tarrant) or name-only index entry.
@@ -113,7 +113,7 @@ export default function StatewideHubPage() {
 
       {/* Module cards */}
       <Subtitle1 style={{ display: "block", marginBottom: 12 }}>Statewide Modules</Subtitle1>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 16, marginBottom: 32 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 16, marginBottom: 32 }}>
         {modules.map((mod) => (
           <Link key={mod.path} to={mod.path} style={{ textDecoration: "none" }}>
           <Card
@@ -141,7 +141,7 @@ export default function StatewideHubPage() {
         detention, Art. 16.22 referrals, competency restoration, and community mental health services.
         Names below are unverified draft — confirm current LMHA for each county with DSHS.
       </Body1>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: 10, marginBottom: 32 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 10, marginBottom: 32 }}>
         {lmhaExamples.map((lmha) => (
           <div
             key={lmha.region}
@@ -159,7 +159,7 @@ export default function StatewideHubPage() {
 
       {/* How to find local resources */}
       <Subtitle1 style={{ display: "block", marginBottom: 10 }}>How to Find Resources for Any County</Subtitle1>
-      <div style={{ display: "flex", flexDirection: "column", gap: 8, maxWidth: 820 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {[
           ["Step 1 — Find the LMHA", "Go to DSHS LMHA directory (hhs.texas.gov) and search by county name. The LMHA is the starting point for crisis services, emergency detention referrals, and competency coordination."],
           ["Step 2 — Find the Mental Health Court", "Check OCA's mental health court listing (txcourts.gov). Not every county has a certified MH court — many use general probate or county courts for mental health applications."],
@@ -185,3 +185,4 @@ export default function StatewideHubPage() {
     </div>
   )
 }
+

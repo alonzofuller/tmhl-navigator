@@ -3,17 +3,22 @@
 
 export const tmhlTokens = {
   // Brand palette
-  colorLegalGold: "#D4AF6A",
-  colorSlatesilver: "#B9C5D3",
-  colorMidnightNavy: "#0B1A2C",
+  // Theme-aware values resolve from CSS variables in index.css
+  colorLegalGold: "var(--tmhl-gold)",
+  colorGoldBright: "var(--tmhl-gold-bright)",
+  colorSlatesilver: "var(--tmhl-header-muted)",
+  colorMidnightNavy: "var(--tmhl-header)",
+  colorHeaderBorder: "var(--tmhl-header-border)",
+  colorHero: "var(--tmhl-hero)",
+  colorHeroBorder: "var(--tmhl-hero-border)",
   colorCharcoal: "#242424",
   colorFluentGray: "#F5F5F5",
   colorWhite: "#FFFFFF",
 
-  // Semantic aliases
-  colorBrandPrimary: "#D4AF6A",    // Legal Gold
-  colorBrandSecondary: "#B9C5D3",  // Slate Silver
-  colorBrandBackground: "#0B1A2C", // Midnight Navy — dark surfaces
+  // Fixed brand references (swatches, print)
+  colorOxfordNavy: "#1B2A41",
+  colorChampagneGold: "#C9A96E",
+  colorGraphite: "#14171C",
 
   // Text
   colorTextPrimary: "#242424",

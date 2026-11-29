@@ -1,5 +1,4 @@
 import {
-  Badge,
   Body1,
   Dropdown,
   Input,
@@ -10,6 +9,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import { Search24Regular } from "@fluentui/react-icons"
 import { useMemo, useState } from "react"
 import { Link } from "react-router-dom"
@@ -48,7 +48,7 @@ export default function CountyDirectoryPage() {
   }, [search, region, status])
 
   return (
-    <div style={{ padding: "24px", maxWidth: 1100, margin: "0 auto" }}>
+    <div>
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
         {" › "}
@@ -64,13 +64,13 @@ export default function CountyDirectoryPage() {
       </div>
 
       <Title1 style={{ display: "block", marginBottom: 8 }}>Texas County Directory</Title1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16, maxWidth: 760 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16 }}>
         All 254 Texas counties indexed. Verified counties link to full TMHL profiles. Priority stubs have partial
         information. All others show county seat and region only — no verified contacts. Use the official
         fallback resources below for unverified counties.
       </Body1>
 
-      <MessageBar intent="info" style={{ marginBottom: 20, maxWidth: 760 }}>
+      <MessageBar intent="info" style={{ marginBottom: 20 }}>
         <MessageBarBody>
           Index-only counties have no verified contacts or local procedures in TMHL Navigator.
           Use DSHS LMHA directory, OCA, and Texas 211 for those counties.
@@ -126,7 +126,7 @@ export default function CountyDirectoryPage() {
       {/* County grid */}
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
+        gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
         gap: 10,
         marginBottom: 48,
       }}>
@@ -191,7 +191,7 @@ export default function CountyDirectoryPage() {
           For any county without a verified TMHL profile, use these official Texas and federal resources
           to find local mental health courts, LMHAs, crisis lines, and treatment providers.
         </Body1>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 12 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 12 }}>
           {OFFICIAL_FALLBACKS.map((fb) => (
             <div
               key={fb.name}
@@ -224,3 +224,4 @@ export default function CountyDirectoryPage() {
     </div>
   )
 }
+

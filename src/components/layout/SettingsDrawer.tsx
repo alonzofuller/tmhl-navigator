@@ -125,24 +125,24 @@ export function SettingsDrawer({ open, onClose, themeMode, onThemeChange }: Sett
           <div className={styles.swatchRow} aria-label="Brand colors">
             <div
               className={styles.swatch}
-              style={{ backgroundColor: tmhlTokens.colorMidnightNavy }}
-              title="Midnight Navy #0B1A2C"
+              style={{ backgroundColor: tmhlTokens.colorOxfordNavy }}
+              title="Oxford Navy #1B2A41"
               role="img"
-              aria-label="Midnight Navy"
+              aria-label="Oxford Navy"
             />
             <div
               className={styles.swatch}
-              style={{ backgroundColor: tmhlTokens.colorLegalGold }}
-              title="Legal Gold #D4AF6A"
+              style={{ backgroundColor: tmhlTokens.colorChampagneGold }}
+              title="Champagne Gold #C9A96E"
               role="img"
-              aria-label="Legal Gold"
+              aria-label="Champagne Gold"
             />
             <div
               className={styles.swatch}
-              style={{ backgroundColor: tmhlTokens.colorSlatesilver }}
-              title="Slate Silver #B9C5D3"
+              style={{ backgroundColor: tmhlTokens.colorGraphite }}
+              title="Graphite #14171C"
               role="img"
-              aria-label="Slate Silver"
+              aria-label="Graphite"
             />
           </div>
         </div>

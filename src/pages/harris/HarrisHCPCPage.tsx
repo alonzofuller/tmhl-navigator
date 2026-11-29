@@ -5,7 +5,6 @@ import {
   Title2,
   Body1,
   Body1Strong,
-  Badge,
   Card,
   CardHeader,
   MessageBar,
@@ -15,6 +14,7 @@ import {
   AccordionHeader,
   AccordionPanel,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   BuildingRegular,
   PersonRegular,
@@ -29,7 +29,7 @@ import { Link } from "react-router-dom"
 
 const useStyles = makeStyles({
   page: {
-    maxWidth: "960px",
+    maxWidth: "100%",
     margin: "0 auto",
     padding: tokens.spacingVerticalXL,
     display: "flex",
@@ -44,7 +44,7 @@ const useStyles = makeStyles({
   },
   hospitalGrid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
     gap: tokens.spacingVerticalM,
   },
   hospitalCard: { borderLeft: `4px solid var(--tmhl-gold)` },
@@ -109,7 +109,7 @@ export default function HarrisHCPCPage() {
     <div className={styles.page}>
       <div>
         <div className={styles.badgeRow}>
-          <Badge appearance="filled" color="informative">Harris County</Badge>
+          <Badge appearance="filled" color="brand">Harris County</Badge>
           <Badge appearance="outline">HCPC & Facilities</Badge>
           <Badge appearance="outline" color="danger">DRAFT</Badge>
         </div>
@@ -290,3 +290,4 @@ or patient rights coordinator immediately."`}</div>
     </div>
   )
 }
+

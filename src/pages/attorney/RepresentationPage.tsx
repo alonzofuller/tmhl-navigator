@@ -1,10 +1,22 @@
-import { Text, makeStyles, tokens, Divider, Badge, MessageBar, MessageBarBody, Accordion, AccordionItem, AccordionHeader, AccordionPanel } from "@fluentui/react-components"
+import {
+  Text,
+  makeStyles,
+  tokens,
+  Divider,
+  MessageBar,
+  MessageBarBody,
+  Accordion,
+  AccordionItem,
+  AccordionHeader,
+  AccordionPanel,
+} from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import { Link } from "react-router-dom"
 import { getProcedureById } from "../../data"
 import { ProcedureWorkflow } from "../../components/shared/ProcedureWorkflow"
 
 const useStyles = makeStyles({
-  root: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalL, maxWidth: "900px" },
+  root: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalL, maxWidth: "100%" },
   breadcrumb: { display: "flex", gap: tokens.spacingHorizontalS, alignItems: "center", fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground3 },
   box: { background: tokens.colorNeutralBackground2, borderRadius: tokens.borderRadiusMedium, padding: tokens.spacingHorizontalL },
   twoCol: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: tokens.spacingHorizontalM },
@@ -99,3 +111,4 @@ export function RepresentationPage() {
     </div>
   )
 }
+

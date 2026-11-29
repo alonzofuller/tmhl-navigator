@@ -4,7 +4,6 @@ import {
   Title1,
   Body1,
   Body1Strong,
-  Badge,
   Card,
   CardHeader,
   MessageBar,
@@ -13,6 +12,7 @@ import {
   Dropdown,
   Option,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   PhoneRegular,
   LocationRegular,
@@ -25,7 +25,7 @@ import { DALLAS_CONTACTS, type DallasContact } from "../../data/dallas"
 
 const useStyles = makeStyles({
   page: {
-    maxWidth: "960px",
+    maxWidth: "100%",
     margin: "0 auto",
     padding: tokens.spacingVerticalXL,
     display: "flex",
@@ -50,7 +50,7 @@ const useStyles = makeStyles({
   },
   grid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
     gap: tokens.spacingVerticalM,
   },
   contactCard: {
@@ -189,7 +189,7 @@ export default function DallasContactsPage() {
     <div className={styles.page}>
       <div>
         <div className={styles.badgeRow}>
-          <Badge appearance="filled" color="warning">Dallas County</Badge>
+          <Badge appearance="filled" color="brand">Dallas County</Badge>
           <Badge appearance="outline">Directory</Badge>
           <Badge appearance="outline" color="danger">DRAFT — Verify All Contacts</Badge>
         </div>
@@ -247,3 +247,4 @@ export default function DallasContactsPage() {
     </div>
   )
 }
+

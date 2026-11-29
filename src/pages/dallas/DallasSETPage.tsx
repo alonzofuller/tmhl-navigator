@@ -5,7 +5,6 @@ import {
   Title2,
   Body1,
   Body1Strong,
-  Badge,
   Card,
   CardHeader,
   MessageBar,
@@ -16,6 +15,7 @@ import {
   AccordionPanel,
   Divider,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   CheckmarkCircleRegular,
   DismissCircleRegular,
@@ -27,7 +27,7 @@ import {
 
 const useStyles = makeStyles({
   page: {
-    maxWidth: "960px",
+    maxWidth: "100%",
     margin: "0 auto",
     padding: tokens.spacingVerticalXL,
     display: "flex",
@@ -80,9 +80,9 @@ const useStyles = makeStyles({
   stepNumber: {
     minWidth: "32px",
     height: "32px",
-    borderRadius: "50%",
-    background: "var(--tmhl-gold)",
-    color: tokens.colorNeutralForegroundInverted,
+    borderRadius: 0,
+    background: "transparent",
+    color: "var(--tmhl-gold)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -97,7 +97,7 @@ const useStyles = makeStyles({
   },
   trackGrid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
     gap: tokens.spacingVerticalM,
   },
   trackCard: {
@@ -193,7 +193,7 @@ export default function DallasSETPage() {
     <div className={styles.page}>
       <div>
         <div className={styles.badgeRow}>
-          <Badge appearance="filled" color="warning">Dallas County</Badge>
+          <Badge appearance="filled" color="brand">Dallas County</Badge>
           <Badge appearance="outline">Criminal</Badge>
           <Badge appearance="outline">Specialty Court</Badge>
           <Badge appearance="outline" color="danger">DRAFT</Badge>
@@ -379,3 +379,4 @@ Can you tell me who to speak with or send me the referral packet?"`}</div>
     </div>
   )
 }
+

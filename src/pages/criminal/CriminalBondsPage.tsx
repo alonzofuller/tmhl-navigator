@@ -3,7 +3,6 @@ import {
   AccordionHeader,
   AccordionItem,
   AccordionPanel,
-  Badge,
   Body1,
   MessageBar,
   MessageBarBody,
@@ -11,6 +10,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import { Link } from "react-router-dom"
 import { BOND_PROVISIONS } from "../../data/criminalMH"
 
@@ -65,7 +65,7 @@ const art1622Steps = [
 
 export default function CriminalBondsPage() {
   return (
-    <div style={{ padding: "24px", maxWidth: 1000, margin: "0 auto" }}>
+    <div>
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
         {" › "}
@@ -81,7 +81,7 @@ export default function CriminalBondsPage() {
       </div>
 
       <Title1 style={{ display: "block", marginBottom: 8 }}>Mental Health Bonds & Pretrial Release</Title1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16, maxWidth: 760 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16 }}>
         Texas law provides specific bond provisions for defendants with mental illness.
         Article 17.032 creates a presumption of personal bond for qualifying defendants;
         Article 16.22 mandates magistrate inquiry within 72 hours of arrest; and
@@ -89,7 +89,7 @@ export default function CriminalBondsPage() {
         counsel to seek release while connecting clients to treatment as an alternative to pretrial detention.
       </Body1>
 
-      <MessageBar intent="warning" style={{ marginBottom: 24, maxWidth: 760 }}>
+      <MessageBar intent="warning" style={{ marginBottom: 24 }}>
         <MessageBarBody>
           <strong>DRAFT — Verification Required.</strong> Bond procedures and local mental health resources vary by county.
           Confirm current Art. 17.032 and Art. 16.22 requirements with local criminal defense resources.
@@ -98,7 +98,7 @@ export default function CriminalBondsPage() {
 
       {/* Bond provisions */}
       <Subtitle1 style={{ display: "block", marginBottom: 14 }}>Key Bond Provisions</Subtitle1>
-      <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 32, maxWidth: 760 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 32 }}>
         {BOND_PROVISIONS.map((bp) => (
           <div
             key={bp.provision}
@@ -138,7 +138,7 @@ export default function CriminalBondsPage() {
 
       {/* Art. 16.22 flow */}
       <Subtitle1 style={{ display: "block", marginBottom: 14 }}>Art. 16.22 Magistrate Inquiry Process</Subtitle1>
-      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 32, maxWidth: 760 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 32 }}>
         {art1622Steps.map((s) => (
           <div
             key={s.step}
@@ -154,9 +154,9 @@ export default function CriminalBondsPage() {
             <div style={{
               minWidth: 32,
               height: 32,
-              borderRadius: "50%",
-              background: tokens.colorBrandBackground,
-              color: tokens.colorNeutralForegroundOnBrand,
+              borderRadius: 0,
+              background: "transparent",
+              color: "var(--tmhl-gold)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -182,13 +182,13 @@ export default function CriminalBondsPage() {
 
       {/* Bond conditions */}
       <Subtitle1 style={{ display: "block", marginBottom: 14 }}>Common Mental Health Bond Conditions</Subtitle1>
-      <div style={{ marginBottom: 28, maxWidth: 760 }}>
+      <div style={{ marginBottom: 28 }}>
         <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 10 }}>
           Under Art. 17.49 CCP, the court may impose any of the following as conditions of bond when the defendant
           has a mental illness or intellectual disability. Conditions must be reasonably related to the offense or
           public safety, and the court must consider the least restrictive option:
         </Body1>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 8 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 8 }}>
           {bondConditionsExamples.map((cond, i) => (
             <div
               key={i}
@@ -250,7 +250,7 @@ export default function CriminalBondsPage() {
             <span style={{ fontWeight: 600 }}>Bond Hearing — Argument Framework</span>
           </AccordionHeader>
           <AccordionPanel>
-            <div style={{ fontFamily: "monospace", fontSize: 13, background: tokens.colorNeutralBackground3, padding: 14, borderRadius: 6, whiteSpace: "pre-wrap", maxWidth: 680 }}>
+            <div style={{ fontFamily: "monospace", fontSize: 13, background: tokens.colorNeutralBackground3, padding: 14, borderRadius: 6, whiteSpace: "pre-wrap" }}>
 {`"Your Honor, the defendant is currently [receiving mental health
 services / has a documented diagnosis of ___]. Under Art. 17.032
 CCP, there is a presumption that this defendant should be released
@@ -310,3 +310,4 @@ support this request and can provide it now or at a brief hearing."`}
     </div>
   )
 }
+

@@ -1,4 +1,4 @@
-import { Badge, type BadgeProps } from "@fluentui/react-components"
+import { Badge, type BadgeProps } from "./Badge"
 import type { ReviewStatus } from "../../types"
 
 interface ReviewStatusBadgeProps {

@@ -3,7 +3,6 @@ import {
   AccordionHeader,
   AccordionItem,
   AccordionPanel,
-  Badge,
   Body1,
   MessageBar,
   MessageBarBody,
@@ -11,6 +10,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import { Link } from "react-router-dom"
 import { CRIMINAL_MEDICATION_AUTHORITIES } from "../../data/criminalMH"
 
@@ -46,7 +46,7 @@ const sellFactors = [
 
 export default function CriminalMedicationPage() {
   return (
-    <div style={{ padding: "24px", maxWidth: 1000, margin: "0 auto" }}>
+    <div>
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
         {" › "}
@@ -62,7 +62,7 @@ export default function CriminalMedicationPage() {
       </div>
 
       <Title1 style={{ display: "block", marginBottom: 8 }}>Involuntary Medication in Criminal Proceedings</Title1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16, maxWidth: 760 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16 }}>
         Criminal defendants have a constitutionally protected liberty interest in refusing medication.
         Involuntary medication in a criminal context may arise in four distinct situations: medication
         to restore competency for trial (<em>Sell</em>), medication during restoration commitment (Art. 46B.086),
@@ -70,7 +70,7 @@ export default function CriminalMedicationPage() {
         Each has a different standard, procedure, and appellate pathway.
       </Body1>
 
-      <MessageBar intent="warning" style={{ marginBottom: 24, maxWidth: 760 }}>
+      <MessageBar intent="warning" style={{ marginBottom: 24 }}>
         <MessageBarBody>
           <strong>DRAFT — Verification Required.</strong> Involuntary medication law involves complex constitutional
           and statutory analysis. This content is an unverified reference outline only — confirm current case law
@@ -80,7 +80,7 @@ export default function CriminalMedicationPage() {
 
       {/* Four contexts */}
       <Subtitle1 style={{ display: "block", marginBottom: 14 }}>Four Criminal Medication Contexts</Subtitle1>
-      <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 32, maxWidth: 780 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 32 }}>
         {CRIMINAL_MEDICATION_AUTHORITIES.map((auth) => (
           <div
             key={auth.context}
@@ -109,7 +109,7 @@ export default function CriminalMedicationPage() {
                 color: tokens.colorNeutralForeground3,
                 fontStyle: "italic",
                 padding: "6px 10px",
-                background: "rgba(255,255,255,0.4)",
+                background: tokens.colorNeutralBackgroundAlpha,
                 borderRadius: 4,
               }}>
                 {auth.notes}
@@ -121,7 +121,7 @@ export default function CriminalMedicationPage() {
 
       {/* Sell factors */}
       <Subtitle1 style={{ display: "block", marginBottom: 14 }}>Sell v. United States — Four-Factor Analysis</Subtitle1>
-      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 32, maxWidth: 760 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 32 }}>
         {sellFactors.map((f, i) => (
           <div
             key={i}
@@ -137,8 +137,8 @@ export default function CriminalMedicationPage() {
             <div style={{
               minWidth: 32,
               height: 32,
-              borderRadius: "50%",
-              background: tokens.colorPaletteRedBackground2,
+              borderRadius: 0,
+              background: "transparent",
               color: tokens.colorPaletteRedForeground1,
               display: "flex",
               alignItems: "center",
@@ -164,7 +164,7 @@ export default function CriminalMedicationPage() {
         borderRadius: 8,
         padding: "14px 18px",
         marginBottom: 28,
-        maxWidth: 760,
+        
         fontSize: 13,
       }}>
         <strong>Important:</strong> <em>Sell</em> applies when the government seeks medication <em>solely</em> to
@@ -248,3 +248,4 @@ export default function CriminalMedicationPage() {
     </div>
   )
 }
+

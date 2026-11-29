@@ -4,7 +4,6 @@ import {
   Title1,
   Body1,
   Body1Strong,
-  Badge,
   Card,
   CardHeader,
   MessageBar,
@@ -13,6 +12,7 @@ import {
   Dropdown,
   Option,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   BuildingRegular,
   PhoneRegular,
@@ -26,7 +26,7 @@ import { HARRIS_HOSPITALS, type HarrisHospital } from "../../data/harris"
 
 const useStyles = makeStyles({
   page: {
-    maxWidth: "960px",
+    maxWidth: "100%",
     margin: "0 auto",
     padding: tokens.spacingVerticalXL,
     display: "flex",
@@ -48,7 +48,7 @@ const useStyles = makeStyles({
   filterInput: { minWidth: "200px", flexGrow: 1 },
   grid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
     gap: tokens.spacingVerticalM,
   },
   hospitalCard: { borderLeft: `4px solid var(--tmhl-gold)` },
@@ -213,7 +213,7 @@ export default function HarrisHospitalsPage() {
     <div className={styles.page}>
       <div>
         <div className={styles.badgeRow}>
-          <Badge appearance="filled" color="informative">Harris County</Badge>
+          <Badge appearance="filled" color="brand">Harris County</Badge>
           <Badge appearance="outline">Hospital Directory</Badge>
           <Badge appearance="outline" color="danger">DRAFT — Verify All Details</Badge>
         </div>
@@ -284,3 +284,4 @@ export default function HarrisHospitalsPage() {
     </div>
   )
 }
+

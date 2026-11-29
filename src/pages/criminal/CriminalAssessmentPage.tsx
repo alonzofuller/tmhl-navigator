@@ -3,7 +3,6 @@ import {
   AccordionHeader,
   AccordionItem,
   AccordionPanel,
-  Badge,
   Body1,
   MessageBar,
   MessageBarBody,
@@ -11,6 +10,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import { Link } from "react-router-dom"
 
 const assessmentPathways = [
@@ -81,7 +81,7 @@ const defenseRoles = [
 
 export default function CriminalAssessmentPage() {
   return (
-    <div style={{ padding: "24px", maxWidth: 1000, margin: "0 auto" }}>
+    <div>
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
         {" › "}
@@ -97,14 +97,14 @@ export default function CriminalAssessmentPage() {
       </div>
 
       <Title1 style={{ display: "block", marginBottom: 8 }}>Criminal Mental Health Assessment</Title1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16, maxWidth: 760 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16 }}>
         Criminal mental health assessments occur at multiple stages of a case — from initial magistration under
         Art. 16.22 through formal competency and sanity evaluations under Art. 46B and 46C. Each has distinct
         legal authority, timing, purpose, and evidentiary consequences. Defense counsel should understand all
         applicable assessment pathways before a client is examined.
       </Body1>
 
-      <MessageBar intent="warning" style={{ marginBottom: 24, maxWidth: 760 }}>
+      <MessageBar intent="warning" style={{ marginBottom: 24 }}>
         <MessageBarBody>
           <strong>DRAFT — Verification Required.</strong> Assessment procedures and expert qualifications
           requirements vary. Confirm current Art. 16.22 and Art. 46B requirements with current Texas criminal
@@ -114,7 +114,7 @@ export default function CriminalAssessmentPage() {
 
       {/* Assessment pathways */}
       <Subtitle1 style={{ display: "block", marginBottom: 14 }}>Assessment Pathways</Subtitle1>
-      <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 32, maxWidth: 780 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 32 }}>
         {assessmentPathways.map((ap) => (
           <div
             key={ap.pathway}
@@ -153,12 +153,12 @@ export default function CriminalAssessmentPage() {
 
       {/* Common instruments */}
       <Subtitle1 style={{ display: "block", marginBottom: 14 }}>Common Forensic Assessment Instruments</Subtitle1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 10, maxWidth: 760, fontSize: 13 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 10, fontSize: 13 }}>
         These instruments are commonly used in Texas criminal forensic evaluations. This is an overview only —
         instrument selection is a clinical decision; defense counsel should evaluate whether the expert used
         appropriate tools for the specific evaluation purpose.
       </Body1>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 10, marginBottom: 32 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 10, marginBottom: 32 }}>
         {instrumentsUsed.map((inst) => (
           <div
             key={inst.name}
@@ -243,3 +243,4 @@ export default function CriminalAssessmentPage() {
     </div>
   )
 }
+

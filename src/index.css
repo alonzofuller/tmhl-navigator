@@ -1,8 +1,26 @@
 /* TMHL Navigator global styles */
 :root {
-  --tmhl-gold: #D4AF6A;
-  --tmhl-silver: #B9C5D3;
-  --tmhl-navy: #0B1A2C;
+  --tmhl-gold: #9C7A45;
+  --tmhl-gold-bright: #D6BC86;
+  --tmhl-header: #1B2A41;
+  --tmhl-header-border: rgba(214, 188, 134, 0.18);
+  --tmhl-header-muted: #B4BFCC;
+  --tmhl-hero: linear-gradient(135deg, #1B2A41 0%, #22344F 100%);
+  --tmhl-hero-border: transparent;
+  --tmhl-scrollbar: rgba(110, 117, 132, 0.35);
+  --tmhl-accent: #33506F;
+}
+
+:root[data-theme="dark"] {
+  --tmhl-gold: #DCC496;
+  --tmhl-gold-bright: #DCC496;
+  --tmhl-header: #111926;
+  --tmhl-header-border: rgba(220, 196, 150, 0.22);
+  --tmhl-header-muted: #B5CBE2;
+  --tmhl-hero: linear-gradient(135deg, #1C2840 0%, #24344F 100%);
+  --tmhl-hero-border: #2C3B52;
+  --tmhl-scrollbar: rgba(181, 203, 226, 0.25);
+  --tmhl-accent: #A9C8E8;
 }
 
 *, *::before, *::after {
@@ -17,14 +35,64 @@ html, body, #root {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Fluent Text renders inline even as a heading or paragraph */
+.fui-Text:is(h1, h2, h3, h4, h5, h6, p),
+:root .fui-LargeTitle,
+:root .fui-Title1,
+:root .fui-Title2,
+:root .fui-Title3 {
+  display: block;
+}
+
+/* Separator between adjacent text labels */
+.tmhl-label + .tmhl-label::before {
+  content: "\00B7";
+  margin-right: 6px;
+  color: var(--tmhl-accent);
+  opacity: 0.55;
+  font-weight: 700;
+}
+
+/* Frozen navy page header on every in-app page */
+.tmhl-page-banner {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--tmhl-hero);
+  border-top: 3px solid var(--tmhl-gold-bright);
+  border-bottom: 1px solid var(--tmhl-header-border);
+  padding: 18px 32px;
+  box-shadow: 0 2px 8px rgba(10, 18, 32, 0.18);
+}
+.tmhl-page-banner-title {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+@media (max-width: 768px) {
+  .tmhl-page-banner { padding: 14px 16px; }
+  .tmhl-page-banner-title { font-size: 20px; line-height: 28px; }
+}
+/* The page's original heading moves into the banner */
+:root .tmhl-banner-source { display: none; }
+/* Dashboard hero stays frozen while the page scrolls */
+.tmhl-sticky-hero {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
 /* Skip-to-content link for keyboard/screen reader users */
 .skip-to-content {
   position: absolute;
   top: -100%;
   left: 0;
   padding: 8px 16px;
-  background: #D4AF6A;
-  color: #0B1A2C;
+  background: var(--tmhl-gold-bright);
+  color: #14171C;
   font-weight: 600;
   z-index: 9999;
   text-decoration: none;
@@ -35,7 +103,7 @@ html, body, #root {
 
 /* Focus ring — always visible, never outline: none */
 :focus-visible {
-  outline: 2px solid #D4AF6A;
+  outline: 2px solid var(--tmhl-gold);
   outline-offset: 2px;
 }
 
@@ -48,11 +116,11 @@ html, body, #root {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(185, 197, 211, 0.4);
+  background: var(--tmhl-scrollbar);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(185, 197, 211, 0.7);
+  background: var(--tmhl-gold);
 }
 
 /* Screen-reader only — visually hidden but accessible */

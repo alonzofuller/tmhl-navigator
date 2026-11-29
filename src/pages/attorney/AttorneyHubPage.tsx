@@ -2,12 +2,12 @@ import { Link } from "react-router-dom"
 import {
   Card,
   Text,
-  Badge,
   MessageBar,
   MessageBarBody,
   makeStyles,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   PersonQuestionMarkRegular,
   DocumentSearchRegular,
@@ -20,8 +20,8 @@ import {
 import type { ReactNode } from "react"
 
 const useStyles = makeStyles({
-  root: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalL, maxWidth: "900px" },
-  grid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: tokens.spacingHorizontalM },
+  root: { display: "flex", flexDirection: "column", gap: tokens.spacingVerticalL, maxWidth: "100%" },
+  grid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: tokens.spacingHorizontalM },
   card: {
     display: "flex",
     flexDirection: "column",
@@ -161,3 +161,4 @@ export function AttorneyHubPage() {
     </div>
   )
 }
+

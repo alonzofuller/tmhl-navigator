@@ -1,12 +1,12 @@
 import {
   Card,
-  Badge,
   Button,
   Text,
   makeStyles,
   tokens,
   Tooltip,
 } from "@fluentui/react-components"
+import { Badge } from "./Badge"
 import {
   BookmarkRegular,
   BookmarkFilled,

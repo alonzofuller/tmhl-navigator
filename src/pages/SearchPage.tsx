@@ -7,9 +7,9 @@ import {
   makeStyles,
   tokens,
   Divider,
-  Badge,
   Button,
 } from "@fluentui/react-components"
+import { Badge } from "../components/shared/Badge"
 import { SearchRegular, DismissRegular, FilterRegular } from "@fluentui/react-icons"
 import { useSearch, type SearchFilters } from "../hooks/useSearch"
 import { SearchResultCard } from "../components/shared/SearchResultCard"
@@ -20,7 +20,7 @@ const useStyles = makeStyles({
     display: "flex",
     flexDirection: "column",
     gap: tokens.spacingVerticalL,
-    maxWidth: "900px",
+    maxWidth: "100%",
   },
   header: {
     display: "flex",
@@ -241,3 +241,4 @@ export function SearchPage() {
     </div>
   )
 }
+

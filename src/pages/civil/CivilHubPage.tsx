@@ -2,12 +2,12 @@ import { Link } from "react-router-dom"
 import {
   Card,
   Text,
-  Badge,
   makeStyles,
   tokens,
   MessageBar,
   MessageBarBody,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   HandLeftRegular,
   ShieldRegular,
@@ -25,11 +25,11 @@ const useStyles = makeStyles({
     display: "flex",
     flexDirection: "column",
     gap: tokens.spacingVerticalL,
-    maxWidth: "900px",
+    maxWidth: "100%",
   },
   grid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
     gap: tokens.spacingHorizontalM,
   },
   moduleCard: {
@@ -209,3 +209,4 @@ export function CivilHubPage() {
     </div>
   )
 }
+

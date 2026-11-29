@@ -1,5 +1,4 @@
 import {
-  Badge,
   Body1,
   Card,
   CardHeader,
@@ -9,6 +8,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import {
   ArrowSplitRegular,
   Clipboard24Regular,
@@ -71,7 +71,7 @@ const keyStatutes = [
 
 export default function CriminalMHHubPage() {
   return (
-    <div style={{ padding: "24px", maxWidth: 1100, margin: "0 auto" }}>
+    <div>
       {/* Breadcrumb */}
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
@@ -87,7 +87,7 @@ export default function CriminalMHHubPage() {
       </div>
 
       <Title1 style={{ display: "block", marginBottom: 8 }}>Criminal Mental Health Law</Title1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 20, maxWidth: 820 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 20 }}>
         Texas criminal mental health procedures governing competency to stand trial, the insanity defense,
         mental health bonds, involuntary medication in criminal proceedings, and mental health diversion.
         Criminal and civil commitment pathways are distinct — this module covers the criminal track under
@@ -101,7 +101,7 @@ export default function CriminalMHHubPage() {
         borderRadius: 8,
         padding: "14px 18px",
         marginBottom: 20,
-        maxWidth: 820,
+        
       }}>
         <div style={{ fontWeight: 600, marginBottom: 6, color: tokens.colorPaletteRedForeground1 }}>
           Criminal vs. Civil Commitment — Distinct Pathways
@@ -117,7 +117,7 @@ export default function CriminalMHHubPage() {
         </Body1>
       </div>
 
-      <MessageBar intent="warning" style={{ marginBottom: 24, maxWidth: 820 }}>
+      <MessageBar intent="warning" style={{ marginBottom: 24 }}>
         <MessageBarBody>
           <strong>DRAFT — Verification Required.</strong> All procedural information is unverified draft content.
           Texas criminal mental health law involves complex intersecting statutes; confirm current law and local
@@ -129,7 +129,7 @@ export default function CriminalMHHubPage() {
       <Subtitle1 style={{ display: "block", marginBottom: 12 }}>Criminal MH Modules</Subtitle1>
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+        gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
         gap: 16,
         marginBottom: 32,
       }}>
@@ -152,7 +152,7 @@ export default function CriminalMHHubPage() {
       <Subtitle1 style={{ display: "block", marginBottom: 12 }}>Key Criminal MH Statutes</Subtitle1>
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
+        gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
         gap: 10,
         marginBottom: 32,
       }}>
@@ -212,3 +212,4 @@ export default function CriminalMHHubPage() {
     </div>
   )
 }
+

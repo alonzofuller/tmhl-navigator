@@ -1,5 +1,6 @@
 import { makeStyles, mergeClasses, tokens } from "@fluentui/react-components"
-import { useState } from "react"
+import { useRef, useState } from "react"
+import { PageBanner } from "./PageBanner"
 import { Outlet } from "react-router-dom"
 import { useThemeContext } from "../../hooks/ThemeContext"
 import { AppHeader } from "./AppHeader"
@@ -22,8 +23,12 @@ const useStyles = makeStyles({
   main: {
     flex: 1,
     overflowY: "auto",
-    backgroundColor: tokens.colorNeutralBackground1,
-    padding: `${tokens.spacingVerticalXL} ${tokens.spacingHorizontalXXL}`,
+    backgroundColor: tokens.colorNeutralBackground2,
+    padding: 0,
+  },
+  mainContent: {
+    width: "100%",
+    padding: `${tokens.spacingVerticalXL} 32px`,
     "@media (max-width: 768px)": {
       padding: `${tokens.spacingVerticalL} ${tokens.spacingHorizontalL}`,
     },
@@ -31,16 +36,13 @@ const useStyles = makeStyles({
       padding: `${tokens.spacingVerticalM} ${tokens.spacingHorizontalM}`,
     },
   },
-  mainContent: {
-    maxWidth: "1280px",
-    margin: "0 auto",
-  },
 })
 
 export function AppShell() {
   const styles = useStyles()
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const contentRef = useRef<HTMLDivElement>(null)
   const { themeMode, setThemeMode } = useThemeContext()
 
   return (
@@ -60,7 +62,8 @@ export function AppShell() {
           id="main-content"
           tabIndex={-1}
         >
-          <div className={styles.mainContent}>
+          <PageBanner contentRef={contentRef} />
+          <div className={styles.mainContent} ref={contentRef}>
             <Breadcrumb />
             <Outlet />
           </div>

@@ -3,7 +3,6 @@ import {
   Text,
   Button,
   Card,
-  Badge,
   Select,
   Label,
   makeStyles,
@@ -16,6 +15,7 @@ import {
   AccordionHeader,
   AccordionPanel,
 } from "@fluentui/react-components"
+import { Badge } from "../components/shared/Badge"
 import {
   ArrowRightRegular,
   MapRegular,
@@ -36,7 +36,7 @@ const useStyles = makeStyles({
     display: "flex",
     flexDirection: "column",
     gap: tokens.spacingVerticalL,
-    maxWidth: "900px",
+    maxWidth: "100%",
   },
   selectorGrid: {
     display: "grid",
@@ -77,9 +77,9 @@ const useStyles = makeStyles({
     flexShrink: 0,
     width: "28px",
     height: "28px",
-    borderRadius: "50%",
-    background: "var(--tmhl-gold)",
-    color: tokens.colorNeutralBackground1,
+    borderRadius: 0,
+    background: "transparent",
+    color: "var(--tmhl-gold)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -365,3 +365,4 @@ export function NavigatorPage() {
     </div>
   )
 }
+

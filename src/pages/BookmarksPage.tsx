@@ -1,7 +1,6 @@
 import {
   Text,
   Button,
-  Badge,
   Card,
   makeStyles,
   tokens,
@@ -14,6 +13,7 @@ import {
   DialogActions,
   DialogBody,
 } from "@fluentui/react-components"
+import { Badge } from "../components/shared/Badge"
 import {
   BookmarkFilled,
   BookmarkRegular,
@@ -31,7 +31,7 @@ const useStyles = makeStyles({
     display: "flex",
     flexDirection: "column",
     gap: tokens.spacingVerticalL,
-    maxWidth: "800px",
+    maxWidth: "100%",
   },
   header: {
     display: "flex",
@@ -195,3 +195,4 @@ export function BookmarksPage() {
     </div>
   )
 }
+

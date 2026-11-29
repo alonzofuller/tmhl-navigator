@@ -4,7 +4,6 @@ import {
   AccordionHeader,
   AccordionItem,
   AccordionPanel,
-  Badge,
   Body1,
   Input,
   MessageBar,
@@ -13,6 +12,7 @@ import {
   Title1,
   tokens,
 } from "@fluentui/react-components"
+import { Badge } from "../../components/shared/Badge"
 import { Search24Regular } from "@fluentui/react-icons"
 import { useMemo, useState } from "react"
 import { Link } from "react-router-dom"
@@ -68,7 +68,7 @@ export default function TarrantPage() {
   )
 
   return (
-    <div style={{ padding: "24px", maxWidth: 1000, margin: "0 auto" }}>
+    <div>
       <div style={{ marginBottom: 8, fontSize: 13, color: tokens.colorNeutralForeground3 }}>
         <Link to="/" style={{ color: tokens.colorNeutralForeground3, textDecoration: "none" }}>Dashboard</Link>
         {" › "}
@@ -84,7 +84,7 @@ export default function TarrantPage() {
       </div>
 
       <Title1 style={{ display: "block", marginBottom: 8 }}>Tarrant County Mental Health Law</Title1>
-      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16, maxWidth: 760 }}>
+      <Body1 style={{ color: tokens.colorNeutralForeground2, display: "block", marginBottom: 16 }}>
         Tarrant County (Fort Worth) is the third-most populous county in Texas and a major center for mental
         health law practice in North Texas. This is a <strong>Priority Stub</strong> profile — it contains
         general reference information compiled from public sources, but <strong>nothing has been independently
@@ -99,7 +99,7 @@ export default function TarrantPage() {
         borderRadius: 8,
         padding: "14px 18px",
         marginBottom: 20,
-        maxWidth: 760,
+        
       }}>
         <div style={{ fontWeight: 700, color: tokens.colorPaletteRedForeground1, marginBottom: 8 }}>
           ⚠ Priority Stub — All Data Unverified Draft
@@ -107,7 +107,7 @@ export default function TarrantPage() {
         <Body1 style={{ fontSize: 13, whiteSpace: "pre-line" }}>{TARRANT_STATUS_NOTE}</Body1>
       </div>
 
-      <MessageBar intent="warning" style={{ marginBottom: 24, maxWidth: 760 }}>
+      <MessageBar intent="warning" style={{ marginBottom: 24 }}>
         <MessageBarBody>
           <strong>Official sources to verify:</strong>{" "}
           <a href="https://www.mhmrtc.org" target="_blank" rel="noopener noreferrer" style={{ color: tokens.colorBrandForeground1 }}>mhmrtc.org</a>
@@ -122,7 +122,7 @@ export default function TarrantPage() {
 
       {/* Key facts */}
       <Subtitle1 style={{ display: "block", marginBottom: 12 }}>Tarrant County Key Facts</Subtitle1>
-      <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "6px 16px", maxWidth: 680, marginBottom: 28 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "6px 16px", marginBottom: 28 }}>
         {keyFacts.map(({ label, value }) => (
           <React.Fragment key={label}>
             <div style={{ fontWeight: 600, fontSize: 13, color: tokens.colorNeutralForeground2, whiteSpace: "nowrap" }}>
@@ -153,7 +153,7 @@ export default function TarrantPage() {
         Showing {filteredContacts.length} of {TARRANT_CONTACTS.length} contacts
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 12, marginBottom: 36 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 12, marginBottom: 36 }}>
         {filteredContacts.map((contact) => (
           <div
             key={contact.name}
@@ -197,7 +197,7 @@ export default function TarrantPage() {
                 fontStyle: "italic",
                 marginTop: 6,
                 padding: "5px 8px",
-                background: "rgba(255,255,255,0.4)",
+                background: tokens.colorNeutralBackgroundAlpha,
                 borderRadius: 4,
               }}>
                 {contact.notes}
@@ -308,3 +308,4 @@ export default function TarrantPage() {
     </div>
   )
 }
+
