@@ -1,0 +1,205 @@
+import type { Contact } from "../../types"
+
+export const CONTACTS: Contact[] = [
+  // ── DALLAS COUNTY ─────────────────────────────────────────────────────────
+  {
+    id: "CON-DAL-001",
+    organization: "Dallas County Mental Health Court (CCC / County Criminal Court No. 7)",
+    type: "court",
+    jurisdiction: ["dallas"],
+    purpose: "Mental health misdemeanor docket; Art. 16.22 screening coordination",
+    address: { street: "600 Commerce Street", city: "Dallas", state: "TX", zip: "75202" },
+    mainPhone: "(214) 653-7461",
+    officialUrl: "https://www.dallascounty.org/government/county-courts/criminal-courts/",
+    departments: [
+      { name: "Mental Health Coordinator", purpose: "Coordinates referrals to SET and mental health diversion", verificationStatus: "unverified" },
+    ],
+    serviceScope: "Misdemeanor mental health docket, competency screening, Art. 16.22 coordination",
+    lastVerified: "2024-01-01",
+    verificationStatus: "unverified",
+    notes: "Specific courtroom assignment for MH docket may change — confirm current assignment with clerk.",
+    sourceDate: "2024-01-01",
+  },
+  {
+    id: "CON-DAL-002",
+    organization: "Dallas County Probate Court (Mental Health Jurisdiction)",
+    type: "court",
+    jurisdiction: ["dallas"],
+    purpose: "Civil commitment proceedings — Ch. 574 applications; OPC; probable cause and final hearings",
+    address: { street: "600 Commerce Street, Suite 405", city: "Dallas", state: "TX", zip: "75202" },
+    mainPhone: "(214) 653-7021",
+    officialUrl: "https://www.dallascounty.org/government/probate-courts/",
+    departments: [
+      { name: "Mental Health Clerk", purpose: "File applications, obtain cause numbers, confirm hearing dates", verificationStatus: "unverified" },
+    ],
+    serviceScope: "Chapter 574 court-ordered services; OPC; probable cause and final commitment hearings",
+    lastVerified: "2024-01-01",
+    verificationStatus: "unverified",
+    notes: "Dallas has multiple probate courts. Confirm assignment of mental health matters with clerk's office.",
+  },
+  {
+    id: "CON-DAL-003",
+    organization: "Metrocare Services (formerly NTBHA)",
+    type: "agency",
+    jurisdiction: ["dallas"],
+    purpose: "Local mental health authority (LMHA) for Dallas County; crisis, outpatient, coordination",
+    address: { street: "1380 River Bend Drive", city: "Dallas", state: "TX", zip: "75247" },
+    mainPhone: "(214) 743-1200",
+    officialUrl: "https://www.metrocareservices.org",
+    departments: [
+      { name: "Crisis Line", purpose: "24/7 crisis response and referral", verificationStatus: "unverified" },
+      { name: "Admissions / Referral", purpose: "Outpatient services intake", verificationStatus: "unverified" },
+    ],
+    serviceScope: "LMHA for Dallas County; crisis services, outpatient MH, competency services, Art. 46B coordination",
+    lastVerified: "2024-01-01",
+    verificationStatus: "unverified",
+  },
+  {
+    id: "CON-DAL-004",
+    organization: "Dallas County District Attorney — Mental Health Division",
+    type: "prosecutor",
+    jurisdiction: ["dallas"],
+    purpose: "Prosecution of criminal cases; mental health diversion coordination",
+    address: { street: "133 N. Riverfront Blvd., LB 19", city: "Dallas", state: "TX", zip: "75207" },
+    mainPhone: "(214) 653-3600",
+    officialUrl: "https://www.dallascounty.org/government/da/",
+    departments: [
+      { name: "Mental Health Division", purpose: "Criminal cases with mental health components, diversion evaluation", verificationStatus: "unverified" },
+    ],
+    serviceScope: "Criminal prosecution; SET diversion coordination; Art. 46B cases",
+    lastVerified: "2024-01-01",
+    verificationStatus: "unverified",
+  },
+  {
+    id: "CON-DAL-005",
+    organization: "Parkland Memorial Hospital — Behavioral Health Services",
+    type: "facility",
+    jurisdiction: ["dallas"],
+    purpose: "Inpatient psychiatric services; emergency mental health evaluations",
+    address: { street: "5200 Harry Hines Blvd.", city: "Dallas", state: "TX", zip: "75235" },
+    mainPhone: "(214) 590-8000",
+    officialUrl: "https://www.parklandhealth.org/services/behavioral-health",
+    departments: [
+      { name: "HIM / Medical Records", purpose: "Records requests and release of information", verificationStatus: "unverified" },
+      { name: "Patient Advocate", purpose: "Patient rights and advocacy", verificationStatus: "unverified" },
+      { name: "Admissions", purpose: "Emergency and voluntary admissions", verificationStatus: "unverified" },
+    ],
+    serviceScope: "Emergency evaluations, inpatient psychiatric care, crisis services",
+    lastVerified: "2024-01-01",
+    verificationStatus: "unverified",
+    notes: "Call main number for routing. HIM contact and direct lines may change — verify current routing.",
+  },
+  // ── HARRIS COUNTY ─────────────────────────────────────────────────────────
+  {
+    id: "CON-HAR-001",
+    organization: "Harris County Probate Court No. 3 — Mental Health Division",
+    type: "court",
+    jurisdiction: ["harris"],
+    purpose: "Civil mental health proceedings; Ch. 574 applications; probable cause and final hearings",
+    address: { street: "201 Caroline Street, Suite 800", city: "Houston", state: "TX", zip: "77002" },
+    mainPhone: "(713) 274-8690",
+    officialUrl: "https://probate3.harriscountytx.gov/",
+    departments: [
+      { name: "Mental Health Clerk", purpose: "File applications; obtain cause numbers; confirm docket", verificationStatus: "unverified" },
+    ],
+    serviceScope: "Mental health commitment proceedings for Harris County",
+    lastVerified: "2024-01-01",
+    verificationStatus: "unverified",
+    notes: "Harris County Probate Court No. 3 is the primary mental health court. Confirm current procedures with clerk.",
+  },
+  {
+    id: "CON-HAR-002",
+    organization: "Harris Center for Mental Health and IDD",
+    type: "agency",
+    jurisdiction: ["harris"],
+    purpose: "LMHA/LBHA for Harris County; crisis services, jail diversion, competency restoration",
+    address: { street: "9401 Southwest Freeway", city: "Houston", state: "TX", zip: "77074" },
+    mainPhone: "(713) 970-7000",
+    officialUrl: "https://www.harriscenterformentalhealth.org",
+    departments: [
+      { name: "Crisis Line", purpose: "24/7 crisis response", verificationStatus: "unverified" },
+      { name: "Jail Diversion", purpose: "Harris County jail diversion coordination", verificationStatus: "unverified" },
+    ],
+    serviceScope: "LMHA and LBHA for Harris County; crisis, outpatient, competency, diversion services",
+    lastVerified: "2024-01-01",
+    verificationStatus: "unverified",
+  },
+  {
+    id: "CON-HAR-003",
+    organization: "Harris County Psychiatric Center (HCPC)",
+    type: "facility",
+    jurisdiction: ["harris"],
+    purpose: "Public inpatient psychiatric facility; emergency evaluations; court-referred admissions",
+    address: { street: "2800 MacGregor Way", city: "Houston", state: "TX", zip: "77021" },
+    mainPhone: "(713) 741-5100",
+    officialUrl: "https://hcpc.uth.edu/",
+    departments: [
+      { name: "Admissions", purpose: "Emergency and voluntary admissions", verificationStatus: "unverified" },
+      { name: "HIM / Medical Records", purpose: "Records requests and release of information", verificationStatus: "unverified" },
+      { name: "Legal Department", purpose: "Legal matters and attorney access", verificationStatus: "unverified" },
+    ],
+    serviceScope: "Inpatient psychiatric care; OPC and emergency detentions; competency evaluations",
+    lastVerified: "2024-01-01",
+    verificationStatus: "unverified",
+    notes: "HCPC requires specific warrant packet for OPC. Confirm current packet requirements with the facility legal department.",
+  },
+  {
+    id: "CON-HAR-004",
+    organization: "Harris County Attorney's Office — Probate Division",
+    type: "prosecutor",
+    jurisdiction: ["harris"],
+    purpose: "Files civil commitment applications on behalf of the county",
+    address: { street: "1019 Congress, 15th Floor", city: "Houston", state: "TX", zip: "77002" },
+    mainPhone: "(713) 274-5100",
+    officialUrl: "https://hcao.harriscountytx.gov/",
+    departments: [
+      { name: "Probate Division", purpose: "Civil mental health commitment applications", verificationStatus: "unverified" },
+    ],
+    serviceScope: "Files Ch. 574 applications; represents county in mental health proceedings",
+    lastVerified: "2024-01-01",
+    verificationStatus: "unverified",
+  },
+  // ── STATEWIDE ─────────────────────────────────────────────────────────────
+  {
+    id: "CON-STATE-001",
+    organization: "Texas Health and Human Services Commission (HHSC)",
+    type: "agency",
+    jurisdiction: ["statewide"],
+    purpose: "State mental health authority; oversees LMHAs; licensing; policy",
+    address: { street: "4900 N. Lamar Blvd.", city: "Austin", state: "TX", zip: "78751" },
+    mainPhone: "(512) 424-6500",
+    officialUrl: "https://www.hhs.texas.gov/",
+    departments: [
+      { name: "Mental Health and Substance Use", purpose: "Policy and program oversight for community MH services", verificationStatus: "unverified" },
+    ],
+    serviceScope: "State mental health authority; LMHA oversight; licensing; crisis services policy",
+    lastVerified: "2024-01-01",
+    verificationStatus: "unverified",
+  },
+  {
+    id: "CON-STATE-002",
+    organization: "Texas Office of Court Administration — Mental Health Courts",
+    type: "court",
+    jurisdiction: ["statewide"],
+    purpose: "Provides information on mental health courts statewide; forms and resources",
+    address: { street: "P.O. Box 12066", city: "Austin", state: "TX", zip: "78711" },
+    mainPhone: "(512) 463-1625",
+    officialUrl: "https://www.txcourts.gov/programs-services/mental-health-court-program/",
+    departments: [],
+    serviceScope: "Mental health court program resources; statewide court referrals",
+    lastVerified: "2024-01-01",
+    verificationStatus: "unverified",
+  },
+]
+
+export function getContactById(id: string): Contact | undefined {
+  return CONTACTS.find((c) => c.id === id)
+}
+
+export function getContactsByJurisdiction(slug: string): Contact[] {
+  return CONTACTS.filter((c) =>
+    Array.isArray(c.jurisdiction)
+      ? c.jurisdiction.includes(slug)
+      : c.jurisdiction === slug
+  )
+}

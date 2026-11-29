@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+dist-ssr/
+build/
+
+# Environment — never commit secrets
+.env.local
+.env.*.local
+
+# Vite cache
+.vite/
+*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# Testing
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+.idea/
+*.swp
+
+# Convex generated files (regenerated on deploy)
+convex/_generated/
+
+# No patient data, PHI, or case files ever committed
