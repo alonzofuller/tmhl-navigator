@@ -18,6 +18,7 @@ import {
   Bookmark24Regular,
   Scales24Regular,
   Timer24Regular,
+  HatGraduation24Regular,
 } from "@fluentui/react-icons"
 import { NavLink, useLocation } from "react-router-dom"
 import { tmhlTokens } from "../../theme/tokens"
@@ -46,6 +47,7 @@ const NAV_GROUPS: NavGroupDef[] = [
     label: "General",
     items: [
       { label: "Dashboard", path: "/", end: true, icon: <Home24Regular /> },
+      { label: "Start Here", path: "/learn", icon: <HatGraduation24Regular /> },
       { label: "Search", path: "/search", icon: <Search24Regular /> },
       { label: "Bookmarks", path: "/bookmarks", icon: <Bookmark24Regular /> },
       { label: "Navigator", path: "/navigator", icon: <Map24Regular /> },

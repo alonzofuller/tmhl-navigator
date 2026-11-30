@@ -19,6 +19,7 @@ import { SearchPage } from "./pages/SearchPage"
 import { NavigatorPage } from "./pages/NavigatorPage"
 import { BookmarksPage } from "./pages/BookmarksPage"
 import { DeadlinesPage } from "./pages/DeadlinesPage"
+import { LearnPage } from "./pages/LearnPage"
 import { StatutesPage } from "./pages/StatutesPage"
 import { PatientRightsPage } from "./pages/PatientRightsPage"
 import { AttorneyHubPage } from "./pages/attorney/AttorneyHubPage"
@@ -128,6 +129,7 @@ function ThemedApp() {
             <Route path="navigator" element={<NavigatorPage />} />
             <Route path="bookmarks" element={<BookmarksPage />} />
             <Route path="deadlines" element={<DeadlinesPage />} />
+            <Route path="learn" element={<LearnPage />} />
             {/* Civil mental health */}
             <Route path="civil" element={<CivilHubPage />} />
             <Route path="civil/voluntary-admission" element={<VoluntaryAdmissionPage />} />
