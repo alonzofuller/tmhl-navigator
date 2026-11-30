@@ -3,7 +3,7 @@ import { Clock20Regular } from "@fluentui/react-icons"
 import { useQuery } from "convex/react"
 import { useNavigate } from "react-router-dom"
 import { api } from "../../../convex/_generated/api"
-import { clockLabel, timeLeftLabel, useNow } from "./trialTime"
+import { timeLeftLabel, useNow } from "./trialTime"
 
 // Slim countdown bar shown at the top of the app during the 72-hour trial
 export function TrialBanner() {
@@ -19,7 +19,6 @@ export function TrialBanner() {
       <Clock20Regular aria-hidden="true" />
       <span>
         <strong>Free trial: {timeLeftLabel(left)} left</strong>
-        <span className="tmhl-trial-clock"> ({clockLabel(left)})</span>
       </span>
       <span className="tmhl-trial-spacer" />
       <Button size="small" className="tmhl-trial-btn" onClick={() => navigate("/subscribe")}>

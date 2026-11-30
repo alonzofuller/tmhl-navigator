@@ -19,12 +19,15 @@ import { api } from "../../../convex/_generated/api"
 import { useThemeContext } from "../../hooks/ThemeContext"
 import type { ThemeMode } from "../../types"
 import { useAccountStyles } from "./ProfilePage"
+import { timeLeftLabel, useNow } from "../../components/trial/trialTime"
 
 export default function SettingsPage() {
   const styles = useAccountStyles()
   const navigate = useNavigate()
   const { signOut } = useAuthActions()
   const me = useQuery(api.profiles.me)
+  const access = useQuery(api.access.status)
+  const now = useNow(60_000)
   const saveTheme = useMutation(api.profiles.setThemePreference)
   const deleteAccount = useMutation(api.profiles.deleteMyAccount)
   const { themeMode, setThemeMode } = useThemeContext()
@@ -72,6 +75,37 @@ export default function SettingsPage() {
           <Radio value="system" label="Match my computer" />
           <Radio value="high-contrast" label="High contrast" />
         </RadioGroup>
+      </section>
+
+      <section className={styles.card}>
+        <h2 className={styles.h2}>Subscription</h2>
+        {access?.plan === "owner" && <p className={styles.muted}>Owner account. Full access, no trial.</p>}
+        {access?.plan === "subscribed" && <p className={styles.muted}>Subscribed. You have full access.</p>}
+        {access?.plan === "trial" && (
+          <>
+            <p className={styles.muted}>
+              <strong>Free trial.</strong>{" "}
+              {access.trialEndsAt > now
+                ? `${timeLeftLabel(access.trialEndsAt - now)} left. Ends ${new Date(access.trialEndsAt).toLocaleString("en-US", { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })}.`
+                : "Ended."}
+            </p>
+            <p className={styles.muted}>
+              Price: not set yet. It will be shared with you before anything is charged. When the trial ends, the app
+              locks and shows a request form. Your account and profile are kept, and access returns as soon as your
+              subscription is active.
+            </p>
+            <p className={styles.muted}>
+              {access.requestedSubscription
+                ? "Subscription requested. You are on the waiting list."
+                : "You have not requested a subscription yet."}
+            </p>
+            <div className={styles.row}>
+              <Button onClick={() => navigate("/subscribe")}>
+                {access.requestedSubscription ? "View my request" : "Request to subscribe"}
+              </Button>
+            </div>
+          </>
+        )}
       </section>
 
       <section className={styles.card}>

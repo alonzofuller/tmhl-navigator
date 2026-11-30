@@ -52,7 +52,7 @@ export default function SubscribePage({ locked }: { locked?: boolean }) {
   const [name, setName] = useState("")
   const [organization, setOrganization] = useState("")
   const [phone, setPhone] = useState("")
-  const [plan, setPlan] = useState("individual")
+  const [plan, setPlan] = useState("")
   const [seats, setSeats] = useState(1)
   const [message, setMessage] = useState("")
   const [done, setDone] = useState(false)
@@ -91,7 +91,7 @@ export default function SubscribePage({ locked }: { locked?: boolean }) {
           </h1>
           <p className={styles.p}>
             {locked
-              ? "Thank you for trying TMHL Navigator. Subscriptions are opening soon. Request one below and you will be placed on the priority list. We will contact you personally when your access is ready."
+              ? "Thank you for trying TMHL Navigator. Your access is paused, and nothing you saved has been deleted. Subscriptions are opening soon. Request one below and you will be placed on the priority list. We will contact you personally when your access is ready."
               : "Subscriptions are opening soon. Request one below and you will be placed on the priority list."}
           </p>
 
@@ -103,23 +103,32 @@ export default function SubscribePage({ locked }: { locked?: boolean }) {
             </MessageBar>
           ) : (
             <>
+              <MessageBar intent="info">
+                <MessageBarBody>
+                  Pricing has not been set yet and will be shared with you before anything is charged. Sending this
+                  request costs nothing and does not commit you to buy. We will reply personally by email.
+                </MessageBarBody>
+              </MessageBar>
+              <Field label="Account email" hint="Your request is tied to this email. We will contact you here.">
+                <Input value={me?.email ?? ""} readOnly />
+              </Field>
               <Field label="Full name" required>
                 <Input value={name} maxLength={120} onChange={(_, d) => setName(d.value)} />
               </Field>
-              <Field label="Firm, office or agency">
+              <Field label="Firm, office or agency" required>
                 <Input value={organization} maxLength={160} onChange={(_, d) => setOrganization(d.value)} />
               </Field>
-              <Field label="Phone" hint="Optional">
+              <Field label="Phone" required>
                 <Input value={phone} maxLength={30} type="tel" onChange={(_, d) => setPhone(d.value)} />
               </Field>
-              <Field label="Subscription for">
+              <Field label="Subscription for" required>
                 <RadioGroup value={plan} onChange={(_, d) => setPlan(d.value)}>
                   <Radio value="individual" label="Just me" />
                   <Radio value="firm" label="My law firm or practice" />
                   <Radio value="agency" label="A government office, court or agency" />
                 </RadioGroup>
               </Field>
-              {plan !== "individual" && (
+              {(plan === "firm" || plan === "agency") && (
                 <Field label="How many people need access?">
                   <SpinButton min={1} max={500} value={seats} onChange={(_, d) => setSeats(Number(d.value ?? d.displayValue) || 1)} />
                 </Field>
@@ -149,7 +158,7 @@ export default function SubscribePage({ locked }: { locked?: boolean }) {
               <Button onClick={() => navigate(-1)}>Back</Button>
             )}
             {!already && (
-              <Button appearance="primary" disabled={busy || !name.trim()} onClick={submit}>
+              <Button appearance="primary" disabled={busy || !name.trim() || !organization.trim() || phone.replace(/\D/g, "").length < 10 || !plan} onClick={submit}>
                 {busy ? "Sending..." : "Request to subscribe"}
               </Button>
             )}

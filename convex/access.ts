@@ -72,6 +72,8 @@ export const requestSubscription = mutation({
     const name = args.name.trim().slice(0, 120)
     if (!name) throw new ConvexError("Enter your name.")
     if (!["individual", "firm", "agency"].includes(args.plan)) throw new ConvexError("Choose a plan type.")
+    if (!args.organization?.trim()) throw new ConvexError("Enter your firm, office or agency.")
+    if ((args.phone ?? "").replace(/\D/g, "").length < 10) throw new ConvexError("Enter a phone number with area code.")
     const seats = Math.max(1, Math.min(500, Math.floor(args.seats)))
     const fields = {
       email: user.email,
