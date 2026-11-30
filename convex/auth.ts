@@ -2,11 +2,13 @@ import { Password } from "@convex-dev/auth/providers/Password"
 import { convexAuth } from "@convex-dev/auth/server"
 import { ConvexError } from "convex/values"
 import { ResendOTPPasswordReset } from "./ResendOTPPasswordReset"
+import { ResendOTPVerify } from "./ResendOTPVerify"
 
 export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
   providers: [
     Password({
       reset: ResendOTPPasswordReset,
+      verify: ResendOTPVerify,
       profile(params) {
         const email = String(params.email ?? "").trim().toLowerCase()
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

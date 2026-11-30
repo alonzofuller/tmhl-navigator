@@ -55,6 +55,44 @@ export default function AuthPage({ mode }: { mode: "signIn" | "signUp" }) {
   const [confirm, setConfirm] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [verifying, setVerifying] = useState(false)
+  const [code, setCode] = useState("")
+  const [notice, setNotice] = useState<string | null>(null)
+
+  async function onVerify(e: FormEvent) {
+    e.preventDefault()
+    setError(null)
+    setBusy(true)
+    try {
+      const fd = new FormData()
+      fd.set("email", email.trim())
+      fd.set("code", code.trim())
+      fd.set("flow", "email-verification")
+      await signIn("password", fd)
+    } catch {
+      setError("That code is not right or has expired. Check the email, or send a new code.")
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function resend() {
+    setError(null)
+    setNotice(null)
+    setBusy(true)
+    try {
+      const fd = new FormData()
+      fd.set("email", email.trim())
+      fd.set("password", password)
+      fd.set("flow", "signIn")
+      await signIn("password", fd)
+      setNotice("A new code is on its way.")
+    } catch (err) {
+      setError(friendlyError(err, "signIn"))
+    } finally {
+      setBusy(false)
+    }
+  }
 
   useEffect(() => {
     if (isAuthenticated) navigate(safeNext, { replace: true })
@@ -74,7 +112,9 @@ export default function AuthPage({ mode }: { mode: "signIn" | "signUp" }) {
       fd.set("password", password)
       fd.set("flow", mode)
       if (mode === "signUp") fd.set("name", name.trim())
-      await signIn("password", fd)
+      const result = await signIn("password", fd)
+      // Not signed in yet means a verification code was emailed
+      if (!result.signingIn) setVerifying(true)
     } catch (err) {
       setError(friendlyError(err, mode))
     } finally {
@@ -83,6 +123,59 @@ export default function AuthPage({ mode }: { mode: "signIn" | "signUp" }) {
   }
 
   const isUp = mode === "signUp"
+  if (verifying)
+    return (
+      <PublicLayout hideActions>
+        <div className={styles.wrap}>
+          <form className={styles.panel} onSubmit={onVerify} noValidate>
+            <h1 className={styles.h1}>Check your email</h1>
+            <p className={styles.sub}>
+              We sent an 8-digit code to <strong>{email.trim()}</strong>. Enter it below to confirm your email address.
+              It may take a minute to arrive. Check your spam folder if you do not see it.
+            </p>
+            {error && (
+              <MessageBar intent="error">
+                <MessageBarBody>{error}</MessageBarBody>
+              </MessageBar>
+            )}
+            {notice && (
+              <MessageBar intent="success">
+                <MessageBarBody>{notice}</MessageBarBody>
+              </MessageBar>
+            )}
+            <Field label="Verification code" required>
+              <Input
+                value={code}
+                onChange={(_, d) => setCode(d.value.replace(/\D/g, "").slice(0, 8))}
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                autoFocus
+              />
+            </Field>
+            <Button
+              type="submit"
+              appearance="primary"
+              size="large"
+              className={styles.submit}
+              disabled={busy || code.length !== 8}
+              icon={busy ? <Spinner size="tiny" /> : undefined}
+            >
+              Confirm email
+            </Button>
+            <p className={styles.switch}>
+              No code?{" "}
+              <Button appearance="transparent" size="small" onClick={resend} disabled={busy}>
+                Send a new code
+              </Button>
+              {" · "}
+              <Button appearance="transparent" size="small" onClick={() => { setVerifying(false); setCode("") }}>
+                Use a different email
+              </Button>
+            </p>
+          </form>
+        </div>
+      </PublicLayout>
+    )
   return (
     <PublicLayout hideActions>
       <div className={styles.wrap}>
