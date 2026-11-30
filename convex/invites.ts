@@ -7,7 +7,7 @@ import { action } from "./_generated/server"
 
 declare const process: { env: Record<string, string | undefined> }
 
-const DOWNLOAD_URL = "https://github.com/alonzofuller/tmhl-navigator/releases/latest"
+const DOWNLOAD_URL = "https://github.com/alonzofuller/tmhl-navigator/releases/latest/download/TMHL-Navigator-setup.exe"
 const SITE_URL = "https://txmhnavigator.com"
 
 function esc(s: string) {
@@ -36,7 +36,7 @@ ${msg}
 <td style="width:12px"></td>
 <td style="border:1px solid #1B2A41"><a href="${SITE_URL}/signup" style="display:inline-block;padding:13px 24px;color:#1B2A41;font-weight:600;font-size:15px;text-decoration:none">Open in your browser</a></td>
 </tr></table>
-<p style="margin:28px 0 0;font-size:13px;line-height:20px;color:#6E7584">On the download page, choose the file ending in <strong>setup.exe</strong>. If Windows shows &ldquo;Windows protected your PC&rdquo;, select <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+<p style="margin:28px 0 0;font-size:13px;line-height:20px;color:#6E7584">Selecting <strong>Download for Windows</strong> downloads the installer. Open the downloaded file, then select <strong>Next</strong> and <strong>Install</strong>. If Windows shows &ldquo;Windows protected your PC&rdquo;, select <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
 </td></tr>
 <tr><td style="padding:20px 40px;border-top:1px solid #E5E2DA;font-size:12px;line-height:18px;color:#6E7584">
 TMHL Navigator is a legal reference, not legal advice, and not a case management system. Content is in draft pending review by a qualified Texas attorney. Never enter patient or client information.
