@@ -24,6 +24,8 @@ import {
 import type { Procedure, WorkflowStep } from "../../types"
 import { useBookmarks } from "../../hooks/useBookmarks"
 import { ReviewStatusBadge } from "./ReviewStatusBadge"
+import { Link } from "react-router-dom"
+import { TEMPLATES } from "../../data/templates"
 
 const useStyles = makeStyles({
   root: {
@@ -380,9 +382,19 @@ export function ProcedureWorkflow({ procedure, showBookmark = true }: Props) {
         <div className={styles.section}>
           <Text className={styles.sectionTitle}>Related forms / templates</Text>
           <div className={styles.pill}>
-            {formIds.map((f, i) => (
-              <Badge key={i} appearance="tint" color="informative" size="medium">{f}</Badge>
-            ))}
+            {formIds.map((f, i) => {
+              const tpl = TEMPLATES.find((t) => t.id === f)
+              return (
+                <Link
+                  key={i}
+                  to={`/search?q=${encodeURIComponent(f)}`}
+                  title={tpl?.title}
+                  style={{ color: "var(--tmhl-accent)", fontWeight: 600, fontSize: 13, marginRight: 16 }}
+                >
+                  {f}{tpl ? ` · ${tpl.title}` : ""}
+                </Link>
+              )
+            })}
           </div>
         </div>
       )}

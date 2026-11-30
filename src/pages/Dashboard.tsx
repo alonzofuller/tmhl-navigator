@@ -406,7 +406,7 @@ export function Dashboard() {
         <div className={styles.grid3}>
           {[
             { title: "Statutes & authorities", description: "Texas Health & Safety Code, Code of Criminal Procedure, and related federal authorities.", icon: <Scales24Regular />, path: "/statutes" },
-            { title: "Forms & documents", description: "56 templates — representation letters, records requests, motions, and practice checklists.", icon: <Document24Regular />, path: "/documents" },
+            { title: "Forms & documents", description: "33 documents: fillable templates, official form links and practice checklists.", icon: <Document24Regular />, path: "/documents" },
             { title: "Courts & contacts", description: "Court, facility, and agency contacts for Dallas, Harris, and statewide Texas. Confirm with official sources before use.", icon: <Building24Regular />, path: "/statewide/counties" },
           ].map((r) => (
             <Card key={r.path} className={styles.card} role="article">

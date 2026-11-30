@@ -1,4 +1,5 @@
-import { useCallback, useRef } from "react"
+import { useCallback, useEffect, useRef } from "react"
+import { useSearchParams } from "react-router-dom"
 import {
   Input,
   Select,
@@ -101,6 +102,11 @@ export function SearchPage() {
   const styles = useStyles()
   const { query, setQuery, filters, setFilters, results, total } = useSearch()
   const inputRef = useRef<HTMLInputElement>(null)
+  const [params] = useSearchParams()
+  const urlQuery = params.get("q")
+  useEffect(() => {
+    if (urlQuery) setQuery(urlQuery)
+  }, [urlQuery, setQuery])
 
   const setFilter = useCallback(
     <K extends keyof SearchFilters>(key: K, value: SearchFilters[K]) => {

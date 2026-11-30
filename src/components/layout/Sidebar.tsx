@@ -15,6 +15,7 @@ import {
   Map24Regular,
   People24Regular,
   Search24Regular,
+  Bookmark24Regular,
   Scales24Regular,
 } from "@fluentui/react-icons"
 import { NavLink, useLocation } from "react-router-dom"
@@ -45,6 +46,7 @@ const NAV_GROUPS: NavGroupDef[] = [
     items: [
       { label: "Dashboard", path: "/", end: true, icon: <Home24Regular /> },
       { label: "Search", path: "/search", icon: <Search24Regular /> },
+      { label: "Bookmarks", path: "/bookmarks", icon: <Bookmark24Regular /> },
       { label: "Navigator", path: "/navigator", icon: <Map24Regular /> },
     ],
   },

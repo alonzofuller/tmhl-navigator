@@ -9,6 +9,8 @@ import ForgotPasswordPage from "./pages/public/ForgotPasswordPage"
 import SetupWizard from "./pages/account/SetupWizard"
 import ProfilePage from "./pages/account/ProfilePage"
 import SettingsPage from "./pages/account/SettingsPage"
+import SubscribePage from "./pages/account/SubscribePage"
+import { InvitePage, WaitlistPage } from "./pages/account/OwnerPages"
 import { ThemeProvider, useThemeContext } from "./hooks/ThemeContext"
 import { tmhlDarkTheme, tmhlHighContrastTheme, tmhlLightTheme } from "./theme/fluentTheme"
 import { Dashboard } from "./pages/Dashboard"
@@ -97,6 +99,14 @@ function ThemedApp() {
           <Route path="signup" element={<AuthPage mode="signUp" />} />
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
           <Route
+            path="subscribe"
+            element={
+              <RequireSignedIn>
+                <SubscribePage />
+              </RequireSignedIn>
+            }
+          />
+          <Route
             path="welcome"
             element={
               <RequireSignedIn>
@@ -182,6 +192,8 @@ function ThemedApp() {
             <Route path="assistant" element={<AssistantPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="profile" element={<ProfilePage />} />
+            <Route path="invite" element={<InvitePage />} />
+            <Route path="waitlist" element={<WaitlistPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

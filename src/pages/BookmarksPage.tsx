@@ -24,7 +24,14 @@ import {
   DocumentTextRegular,
 } from "@fluentui/react-icons"
 import { useBookmarks, type Bookmark } from "../hooks/useBookmarks"
-import type { SearchResultKind } from "../data"
+import { ALL_SEARCH_ITEMS, type SearchResultKind } from "../data"
+import { pathForSearchItem } from "../data/routes"
+import { Link } from "react-router-dom"
+
+function bookmarkPath(id: string) {
+  const item = ALL_SEARCH_ITEMS.find((i) => i.id === id)
+  return item ? pathForSearchItem(item) : "/search"
+}
 
 const useStyles = makeStyles({
   root: {
@@ -106,7 +113,12 @@ function BookmarkCard({ bookmark, onRemove }: { bookmark: Bookmark; onRemove: (i
       <Icon style={{ color: "var(--tmhl-gold)", flexShrink: 0 }} />
       <div className={styles.cardBody}>
         <div className={styles.row}>
-          <Text weight="semibold" style={{ flexGrow: 1 }}>{bookmark.title}</Text>
+          <Link
+            to={bookmarkPath(bookmark.id)}
+            style={{ flexGrow: 1, fontWeight: 600, color: "inherit", textDecoration: "underline", textDecorationColor: "var(--tmhl-gold)" }}
+          >
+            {bookmark.title}
+          </Link>
           <Badge appearance="tint" color={KIND_COLOR[bookmark.kind]} size="small">{bookmark.kind}</Badge>
         </div>
         <Text size={200} style={{ color: tokens.colorNeutralForeground3 }}>{bookmark.subtitle}</Text>

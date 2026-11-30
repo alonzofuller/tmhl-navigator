@@ -17,4 +17,23 @@ export default defineSchema({
     onboardingComplete: v.boolean(),
     disclaimerAcceptedAt: v.optional(v.number()),
   }).index("by_userId", ["userId"]),
+  // People who asked to subscribe after their trial
+  subscriptionRequests: defineTable({
+    userId: v.id("users"),
+    email: v.string(),
+    name: v.string(),
+    organization: v.optional(v.string()),
+    phone: v.optional(v.string()),
+    plan: v.string(),
+    seats: v.number(),
+    message: v.optional(v.string()),
+    status: v.string(),
+  }).index("by_userId", ["userId"]),
+  // Invitations the owner sent
+  invites: defineTable({
+    email: v.string(),
+    name: v.string(),
+    sentBy: v.id("users"),
+    status: v.string(),
+  }).index("by_email", ["email"]),
 })

@@ -5,6 +5,8 @@ import { Navigate, useLocation } from "react-router-dom"
 import { api } from "../../../convex/_generated/api"
 import { useThemeContext } from "../../hooks/ThemeContext"
 import type { ThemeMode } from "../../types"
+import SubscribePage from "../../pages/account/SubscribePage"
+import { useNow } from "../trial/trialTime"
 
 function FullPageSpinner() {
   return (
@@ -22,6 +24,8 @@ export function AuthGate({ landing, children }: { landing: ReactNode; children: 
   const { isLoading, isAuthenticated } = useConvexAuth()
   const location = useLocation()
   const me = useQuery(api.profiles.me, isAuthenticated ? {} : "skip")
+  const access = useQuery(api.access.status, isAuthenticated ? {} : "skip")
+  const now = useNow(15_000)
   const { themeMode, setThemeMode } = useThemeContext()
   const themeSynced = useRef(false)
 
@@ -41,6 +45,8 @@ export function AuthGate({ landing, children }: { landing: ReactNode; children: 
   }
   if (me === undefined) return <FullPageSpinner />
   if (!me?.profile?.onboardingComplete) return <Navigate to="/welcome" replace />
+  if (access === undefined) return <FullPageSpinner />
+  if (access?.plan === "trial" && access.trialEndsAt <= now) return <SubscribePage locked />
   return <>{children}</>
 }
 

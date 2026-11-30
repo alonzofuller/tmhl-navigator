@@ -1,6 +1,7 @@
 import { makeStyles, mergeClasses, tokens } from "@fluentui/react-components"
 import { useRef, useState } from "react"
 import { PageBanner } from "./PageBanner"
+import { TrialBanner } from "../trial/TrialBanner"
 import { Outlet } from "react-router-dom"
 import { useThemeContext } from "../../hooks/ThemeContext"
 import { AppHeader } from "./AppHeader"
@@ -53,6 +54,7 @@ export function AppShell() {
         onOpenSettings={() => setSettingsOpen(true)}
       />
 
+      <TrialBanner />
       <div className={styles.body}>
         <Sidebar collapsed={sidebarCollapsed} />
 

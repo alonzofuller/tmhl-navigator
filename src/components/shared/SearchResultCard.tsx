@@ -19,6 +19,8 @@ import type { SearchItem } from "../../data"
 import { useBookmarks } from "../../hooks/useBookmarks"
 import { ReviewStatusBadge } from "./ReviewStatusBadge"
 import type { ReviewStatus } from "../../types"
+import { Link } from "react-router-dom"
+import { pathForSearchItem } from "../../data/routes"
 
 const useStyles = makeStyles({
   card: {
@@ -26,7 +28,10 @@ const useStyles = makeStyles({
     flexDirection: "column",
     gap: tokens.spacingVerticalS,
     padding: tokens.spacingHorizontalL,
-    cursor: "default",
+    position: "relative",
+    cursor: "pointer",
+    ":hover": { boxShadow: tokens.shadow8 },
+    "& button": { position: "relative", zIndex: 1 },
   },
   row: {
     display: "flex",
@@ -38,6 +43,13 @@ const useStyles = makeStyles({
     fontWeight: tokens.fontWeightSemibold,
     flexGrow: 1,
     marginRight: "auto",
+  },
+  titleLink: {
+    color: tokens.colorNeutralForeground1,
+    textDecoration: "none",
+    fontSize: tokens.fontSizeBase400,
+    "::after": { content: '""', position: "absolute", inset: 0 },
+    ":hover": { color: "var(--tmhl-gold)", textDecoration: "underline" },
   },
   subtitle: {
     color: tokens.colorNeutralForeground3,
@@ -81,7 +93,9 @@ export function SearchResultCard({ item }: Props) {
     <Card className={styles.card} role="article" aria-label={item.title}>
       <div className={styles.row}>
         <Icon style={{ color: "var(--tmhl-gold)", flexShrink: 0 }} />
-        <Text className={styles.title}>{item.title}</Text>
+        <Link to={pathForSearchItem(item)} className={`${styles.title} ${styles.titleLink}`}>
+          {item.title}
+        </Link>
         <Badge className={styles.kindBadge} appearance="tint" color={KIND_COLOR[item.kind]}>
           {item.kind}
         </Badge>

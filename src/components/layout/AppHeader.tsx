@@ -21,6 +21,7 @@ function AccountMenu({ className }: { className: string }) {
   const navigate = useNavigate()
   const { signOut } = useAuthActions()
   const me = useQuery(api.profiles.me)
+  const access = useQuery(api.access.status)
   const name = me?.profile?.displayName ?? me?.name ?? "Account"
   return (
     <Menu>
@@ -35,6 +36,13 @@ function AccountMenu({ className }: { className: string }) {
           <MenuDivider />
           <MenuItem onClick={() => navigate("/profile")}>Profile</MenuItem>
           <MenuItem onClick={() => navigate("/settings")}>Settings</MenuItem>
+          {access?.plan === "owner" && (
+            <>
+              <MenuDivider />
+              <MenuItem onClick={() => navigate("/invite")}>Invite someone</MenuItem>
+              <MenuItem onClick={() => navigate("/waitlist")}>Waiting list</MenuItem>
+            </>
+          )}
           <MenuDivider />
           <MenuItem
             icon={<SignOut24Regular />}
@@ -159,6 +167,7 @@ const useStyles = makeStyles({
 
 export function AppHeader({ sidebarCollapsed, onToggleSidebar, onOpenSettings }: AppHeaderProps) {
   const styles = useStyles()
+  const navigate = useNavigate()
 
   return (
     <header className={styles.header} role="banner">
@@ -200,6 +209,10 @@ export function AppHeader({ sidebarCollapsed, onToggleSidebar, onOpenSettings }:
           contentBefore={<Search24Regular style={{ color: tmhlTokens.colorSlatesilver }} />}
           aria-label="Search TMHL Navigator"
           style={{ width: "100%" }}
+          onKeyDown={(e) => {
+            const v = (e.target as HTMLInputElement).value.trim()
+            if (e.key === "Enter" && v) navigate(`/search?q=${encodeURIComponent(v)}`)
+          }}
         />
       </div>
 

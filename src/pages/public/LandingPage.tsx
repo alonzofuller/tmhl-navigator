@@ -7,7 +7,9 @@ import {
   PeopleTeam24Regular,
   ShieldCheckmark24Regular,
 } from "@fluentui/react-icons"
+import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { IntroTour, shouldShowIntro } from "./IntroTour"
 import { PublicLayout } from "../../components/layout/PublicLayout"
 import { tmhlTokens } from "../../theme/tokens"
 
@@ -78,7 +80,7 @@ const FEATURES = [
   { icon: <Gavel24Regular />, title: "Civil commitment", body: "Emergency detention, protective custody, court-ordered services, hearings and medication orders under the Texas Health and Safety Code." },
   { icon: <BookOpen24Regular />, title: "Criminal mental health", body: "Competency to stand trial, insanity, bonds, diversion and assessment under the Code of Criminal Procedure." },
   { icon: <PeopleTeam24Regular />, title: "Attorney access", body: "Step-by-step guidance for reaching a client in a facility, identifying the case, and handling HIPAA refusals." },
-  { icon: <Building24Regular />, title: "County centers", body: "Dallas, Harris and Tarrant County courts, crisis teams and contacts, plus a statewide county directory." },
+  { icon: <Building24Regular />, title: "County centers", body: "In-depth Dallas and Harris County centers with courts, crisis teams and contacts, plus a statewide directory of all 254 counties." },
   { icon: <DocumentText24Regular />, title: "Forms and documents", body: "Reference forms and templates organized by procedure, with statutory citations." },
   { icon: <ShieldCheckmark24Regular />, title: "Patient rights", body: "A plain-language summary of the rights of people receiving mental health services in Texas." },
 ]
@@ -86,6 +88,8 @@ const FEATURES = [
 export default function LandingPage() {
   const styles = useStyles()
   const navigate = useNavigate()
+  const [intro, setIntro] = useState(shouldShowIntro)
+  if (intro) return <IntroTour onDone={() => setIntro(false)} />
   return (
     <PublicLayout>
       <section className={styles.hero}>
@@ -109,7 +113,7 @@ export default function LandingPage() {
 
       <section className={styles.section}>
         <h2 className={styles.h2}>What is inside</h2>
-        <p className={styles.sub}>Six legal pathways, three county centers and a reference library, all cross-linked to the governing statutes.</p>
+        <p className={styles.sub}>Six legal pathways, two county centers, a 254-county directory and a reference library, all cross-linked to the governing statutes.</p>
         <div className={styles.grid}>
           {FEATURES.map((f) => (
             <div key={f.title} className={styles.card}>

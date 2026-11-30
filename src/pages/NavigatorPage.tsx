@@ -147,6 +147,34 @@ const DOMAINS: { label: string; value: ProcedureDomain | "" }[] = [
   { label: "Referral Coordination", value: "referral-coordination" },
 ]
 
+// Some procedure sets (attorney access) use `steps` and omit optional lists; fill safe defaults.
+function normalizeProcedure(p: Procedure): Procedure {
+  const raw = p as unknown as Record<string, unknown>
+  const arr = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : [])
+  const steps = arr<Procedure["workflowSteps"][number]>(raw.workflowSteps ?? raw.steps).map((s, i) => {
+    const st = s as unknown as Record<string, unknown>
+    return {
+      ...s,
+      id: (st.id as string) ?? `${p.id}-step-${i + 1}`,
+      stepNumber: (st.stepNumber as number) ?? i + 1,
+      deadlines: arr<Procedure["workflowSteps"][number]["deadlines"][number]>(st.deadlines),
+      legalAuthority: arr<string>(st.legalAuthority),
+    }
+  })
+  return {
+    ...p,
+    jurisdiction: p.jurisdiction ?? "statewide",
+    applicableRoles: arr(raw.applicableRoles),
+    legalAuthority: arr(raw.legalAuthority),
+    prerequisites: arr(raw.prerequisites),
+    outcomes: arr(raw.outcomes),
+    exceptions: arr(raw.exceptions),
+    workflowSteps: steps,
+  }
+}
+
+const ALL_PROCEDURES: Procedure[] = PROCEDURES.map(normalizeProcedure)
+
 function ProcedureResultCard({ procedure }: { procedure: Procedure }) {
   const styles = useStyles()
   const { isBookmarked, toggleBookmark } = useBookmarks()
@@ -174,7 +202,7 @@ function ProcedureResultCard({ procedure }: { procedure: Procedure }) {
       </div>
 
       <div className={styles.pill}>
-        <Badge appearance="tint" color="brand">#{procedure.catalogNumber}</Badge>
+        {procedure.catalogNumber && <Badge appearance="tint" color="brand">#{procedure.catalogNumber}</Badge>}
         <Badge appearance="tint">{procedure.domain}</Badge>
         {procedure.stage && <Badge appearance="outline">{procedure.stage}</Badge>}
       </div>
@@ -277,7 +305,7 @@ export function NavigatorPage() {
   const hasSelection = !!jurisdiction || !!role || !!domain
 
   const matches = useMemo<Procedure[]>(() => {
-    let results = [...PROCEDURES]
+    let results = [...ALL_PROCEDURES]
 
     if (jurisdiction) {
       results = results.filter((p) => {
